@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#39251f">
+<title>Gudang Siaga · Washoku Sato</title>
+<style>
+:root{color-scheme:light;--paper:#fffaf0;--ink:#39251f;--muted:#6e5142;--line:#e5d4bb;--red:#a93429;--green:#345f49;--gold:#f2ca77;font-family:'Trebuchet MS',system-ui,sans-serif;background:#301e18;color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 30% 0%,#71463a,transparent 60%),repeating-linear-gradient(125deg,#39251f 0 18px,#412b23 18px 19px)}
+button,input,a{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer;color:inherit}button:disabled{cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #1f675b;outline-offset:3px}button:active:not(:disabled){translate:0 1px}p,h1,h2,h3{margin:0}img,svg{display:block}small{font-size:.76rem}a{color:var(--red)}[hidden]{display:none!important}
+#app{position:relative;isolation:isolate;display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:min(100%,1020px);height:min(100vh,600px);height:min(100dvh,600px);max-height:600px;overflow:hidden;background:#f7ecd9;border:1px solid #aa8467;border-radius:23px;box-shadow:0 20px 70px #1e100c9e}
+.top{display:flex;align-items:center;justify-content:space-between;gap:9px;background:var(--paper);border-bottom:1px solid var(--line);padding:7px 16px;z-index:2}.brand{display:flex;align-items:center;gap:9px;min-width:0}.brand img{width:42px;height:35px;object-fit:contain;background:white;border-radius:6px}.brand b,.brand small{display:block}.brand b{font-size:.86rem}.brand small{color:var(--muted);font-size:.69rem}.toggle,.quiet,.next,.choice,.avatar,.stepper button,.tile{border:1px solid var(--line);background:#fffdfa;border-radius:10px;font-weight:750;min-height:44px}.toggle{padding:0 10px;white-space:nowrap;font-size:.77rem}.toggle[aria-pressed=true]{background:#e6efe5;color:var(--green);border-color:#9bb49e}.toggle svg{display:inline-block;vertical-align:-3px;width:17px;height:17px;margin-right:3px}
+.viewport{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#b99075 #f7ecd9;scrollbar-width:thin}.screen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:100%;gap:13px;padding:13px}.stage{position:relative;min-width:0;min-height:365px;overflow:hidden;border:1px solid #9a705c;border-radius:16px;background:#e4b98d;align-self:stretch;display:flex;align-items:center;isolation:isolate}.camera{position:absolute;inset:0;overflow:hidden}.camera>svg{width:100%;height:100%;animation:camera-in .5s ease-out both}.stage-label{position:absolute;top:12px;left:12px;color:#fff8e9;background:#3a2721ed;border:1px solid #fff5;border-radius:20px;padding:5px 9px;font-size:.66rem;font-weight:800;letter-spacing:.065em;text-transform:uppercase}.stage-label::before{content:'◈ ';color:var(--gold)}
+.coach{position:absolute;bottom:10px;left:10px;right:10px;border:1px solid #fff9;border-radius:12px;padding:8px 11px;color:#fff8e9;background:#3a2721f2;font-size:.79rem;line-height:1.35}.coach strong{display:block;color:#ffe099;font-size:.71rem;margin-bottom:2px}.coach.hint{background:#294c3e}.panel{align-self:start;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 3px 0 #bc907023}.panel h1{font-size:clamp(2.25rem,5.4vw,4rem);line-height:.96;letter-spacing:-.065em;margin:6px 0 11px}.panel h1 span{color:var(--red);display:block}.panel h2{font-size:clamp(1.28rem,3.2vw,1.85rem);line-height:1.05;letter-spacing:-.035em;margin:5px 0 6px}.eyebrow{color:var(--red);font-size:.67rem;font-weight:900;text-transform:uppercase;letter-spacing:.13em}.copy{font-size:.84rem;color:var(--muted);line-height:1.4}.lead{max-width:47ch;margin-bottom:14px}.intro-note{font-size:.74rem;color:var(--muted);margin:6px 0 0}.intro-form label{font-weight:800;font-size:.83rem;display:block;margin-bottom:5px}.intro-form input{width:100%;min-height:44px;border:1px solid #b89578;border-radius:9px;background:white;padding:7px 10px;font-size:1rem;color:var(--ink)}.avatar-row{display:flex;align-items:center;gap:7px;margin:8px 0;font-size:.76rem;font-weight:800}.avatar{display:grid;place-items:center;width:46px;padding:2px}.avatar svg{width:35px;height:34px}.avatar[aria-pressed=true]{background:#fae5b8;border-color:#9a533d}.next{background:var(--red);color:white;border-color:#82251f;padding:7px 15px;box-shadow:0 2px 0 #74241d;font-size:.86rem}.next:disabled{background:#f2e7d8;color:#715c50;border-color:#e3d4c1;box-shadow:none}.quiet{padding:6px 10px;font-size:.8rem;color:var(--green)}.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}.actions a{font-size:.78rem;font-weight:800;padding:8px 0}.intro-form .next{width:100%;margin-top:3px}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:end;gap:4px 9px;font-size:.69rem;font-weight:800;align-items:center;text-align:center}.hud span{white-space:nowrap}.hud b{color:var(--green)}.progress{height:6px;background:#ecdcc4;border-radius:8px;margin:8px 0;overflow:hidden}.progress span{display:block;background:var(--green);height:100%;border-radius:8px;transition:width .25s}.context{background:#f4e5cd;border:1px solid #e8d4b3;border-radius:9px;padding:6px 8px;margin:8px 0;font-size:.79rem;line-height:1.35}.context:empty{display:none}.task{display:grid;gap:6px;margin-top:8px}.option-grid,.tile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.choice,.tile{text-align:left;display:flex;gap:7px;align-items:center;padding:5px 8px;font-size:.76rem;line-height:1.22}.choice:hover:not(:disabled),.tile:hover:not(:disabled),.quiet:hover{background:#f7eddd}.choice svg,.tile svg{flex:none;width:35px;height:35px}.choice span,.tile span{overflow-wrap:anywhere}.tile small{display:block;color:var(--muted);font-size:.68rem;margin-top:2px}.tile[data-token]{touch-action:none;cursor:grab}.tile.selected,.tile.over{outline:2px solid var(--red);outline-offset:-2px;background:#fae5b8}.tile.done,.choice.done{background:#e6efe4;border-color:#9bb49e}.tile.done{opacity:.78}.tile.done small{color:var(--green)}.zone{background:#f6eddd}.zone.filled{background:#e6efe4}.task-label{font-size:.72rem;color:var(--muted);font-weight:800}.drag-ghost{position:fixed;z-index:10;pointer-events:none;transform:translate(-50%,-50%) rotate(7deg);width:66px;height:66px;padding:4px;background:#ffe5aa;border:2px solid #9d4e38;border-radius:15px;box-shadow:0 6px 12px #512b2850}
+.feedback{border-radius:9px;margin-top:8px;min-height:1.45em;font-size:.77rem;line-height:1.35}.feedback:not(:empty){padding:6px 8px;background:#f3e5cf;color:#634525}.feedback.good{background:#dfebdf;color:#234c37}.feedback.bad{background:#fae4df;color:#832e24}.stepper{display:grid;grid-template-columns:minmax(0,1fr) 115px;align-items:center;gap:5px;font-size:.78rem;font-weight:800;background:#f8eddb;border-radius:10px;padding:3px 6px}.stepper>div{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;text-align:center}.stepper button{padding:0;font-size:1.13rem}.stepper button:disabled{opacity:.48}.snapshots{display:grid;grid-template-columns:1fr 1fr;gap:7px}.snapshot{display:flex;align-items:center;gap:6px;min-height:40px;border:1px dashed #ba9d82;border-radius:9px;padding:4px 6px;font-size:.72rem;font-weight:800;color:var(--muted)}.snapshot svg{width:32px;height:32px}.snapshot.captured{background:#e7efe4;border-style:solid;color:var(--green)}.flash{position:absolute;inset:0;background:#fff;pointer-events:none;animation:flash .36s both}.finish{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.8rem}.finish>strong{font-size:1.7rem;line-height:1;background:#f9e5b6;color:#762b22;padding:12px 8px;border-radius:10px}.rating{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px solid var(--line);font-size:.75rem}.stars{color:#895813;letter-spacing:.06em;white-space:nowrap;animation:star-in .45s both}.review{font-size:.76rem;line-height:1.4;margin-top:8px}.review summary{cursor:pointer;font-weight:800;color:var(--green);padding:3px 0}.review ul{margin:5px 0;padding-left:20px}.footer{text-align:center;background:var(--paper);color:var(--muted);font-size:.65rem;padding:4px 6px;border-top:1px solid var(--line)}
+.actor-body{transform-box:fill-box;transform-origin:center bottom;animation:breathe 3s ease-in-out infinite}.actor-eyes{transform-box:fill-box;transform-origin:center;animation:blink 5.3s infinite}.actor-hand{transform-box:fill-box;transform-origin:left bottom;animation:wave 2.7s ease-in-out infinite}.stage[data-reaction=good] .actor-body{animation:hop .55s ease-out}.stage[data-reaction=bad] .actor-body{animation:shake .38s ease-out}.stage[data-reaction=good] .prop{transform-box:fill-box;transform-origin:center;animation:pop .45s both}.stage[data-reaction=bad] .prop{transform-box:fill-box;transform-origin:center;animation:shake .38s}.steam{animation:steam 2.5s ease-in-out infinite}.effect{pointer-events:none;position:absolute;top:15%;right:11%;font-size:2rem;color:#fff2a7;text-shadow:0 2px 5px #682719;animation:star-in .55s both}.petal{position:absolute;top:-14px;left:var(--x);width:9px;height:13px;border-radius:70% 30% 65% 35%;background:#ffb1ab;pointer-events:none;animation:fall var(--speed) var(--delay) both}
+@keyframes camera-in{from{opacity:.65;transform:scale(1.07)}to{opacity:1;transform:scale(1)}}@keyframes breathe{50%{transform:translateY(-4px)}}@keyframes blink{0%,44%,50%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}@keyframes wave{45%,55%{transform:rotate(-12deg)}}@keyframes hop{35%{transform:translateY(-13px) rotate(-3deg)}75%{transform:scaleY(.96)}}@keyframes shake{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}@keyframes pop{45%{transform:scale(1.06)}}@keyframes flash{from{opacity:.92}to{opacity:0}}@keyframes steam{50%{transform:translateY(-7px);opacity:.38}}@keyframes star-in{from{opacity:0;transform:translateY(9px) scale(.8)}to{opacity:1;transform:none}}@keyframes fall{to{transform:translate(75px,590px) rotate(390deg);opacity:.1}}
+@media(max-width:740px){.screen{gap:9px;padding:9px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.panel{padding:12px}.top{padding-inline:10px}}
+@media(max-width:590px){#app{border-radius:0;border-inline:0}.top{flex-wrap:wrap;gap:3px 8px;padding:4px 8px}.brand img{width:36px;height:30px}.toggle{order:1}.hud{order:2;width:100%;justify-content:space-between;border-top:1px solid var(--line);padding-top:3px}.screen{grid-template-columns:minmax(0,1fr);min-height:0;gap:7px;padding:7px}.stage{min-height:0;height:clamp(125px,29vw,165px)}.screen[data-screen=intro] .stage,.screen[data-screen=result] .stage{height:clamp(135px,36vw,185px)}.camera>svg{object-fit:cover}.stage-label{top:6px;left:6px;padding:3px 6px;font-size:.57rem}.coach{left:6px;right:6px;bottom:5px;padding:4px 7px;font-size:.7rem}.coach strong{display:inline;margin-right:4px;font-size:.67rem}.panel{padding:9px 10px}.panel h1{font-size:2.45rem}.panel h1 span{display:inline}.lead{margin-bottom:8px}.task{gap:5px}.context{margin:5px 0}.progress{margin:5px 0}.actions{margin-top:6px}}
+@media(max-width:350px){.hud{gap:2px;font-size:.61rem}.choice,.tile{padding:4px;font-size:.72rem}.choice svg,.tile svg{width:29px;height:29px}.panel h1{font-size:2.1rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.petal{display:none}}
+</style>
+<style>
+/* Visual yang dipakai bersama Ramen Pagi */
+:root{--paper:#fffcf6;--ink:#3b2a20;--muted:#5c4033;--line:#eadcc6;--red:#c8372d;--green:#4f7052;--gold:#f2b544;font-family:Nunito,Quicksand,'Segoe UI Rounded',ui-rounded,system-ui,sans-serif;background:#2b201a}
+body{background:#2b201a}#app{width:min(100%,960px);border:0;border-radius:18px;background:#fdf6ec;box-shadow:0 12px 40px #0007;grid-template-rows:auto minmax(0,1fr) auto}
+.top{height:46px;background:linear-gradient(#6c4b39,#5c4033);color:#fff;border:0;padding:0 107px 0 10px;justify-content:flex-start}.top[hidden]{display:block!important;height:0;padding:0;z-index:5}.brand img{width:38px;height:32px;padding:1px;border-radius:8px}.brand>div,.top[hidden] .brand{display:none}.toggle{position:absolute;top:7px;right:10px;min-height:32px;border:2px solid white;border-radius:18px;background:#9c8b7e;color:white;box-shadow:0 3px 0 #77685d}.toggle[aria-pressed=true]{background:#c8372d;border-color:white;color:white;box-shadow:0 3px 0 #9e2820}.toggle svg{margin-right:5px}
+.hud{width:100%;display:flex;align-items:center;gap:10px;text-align:left}.hud .clock{display:flex;align-items:center;gap:4px;font:800 .9rem/1 ui-monospace,monospace;background:#0003;padding:5px 8px;border-radius:20px}.hud .clock svg{width:17px;height:17px}.hud .meter{flex:1;min-width:0;font-size:.63rem}.hud .meter i{display:block;height:8px;border-radius:6px;background:#ffffff2b;overflow:hidden;margin-top:3px}.hud .meter b{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#ff9fb8,#ff6f86)}.hud .meter:nth-child(3) b{background:linear-gradient(90deg,#a6de9c,#f2b544)}.hud .meter:nth-child(4) b{background:linear-gradient(90deg,#9fd3f2,#6b8e6e)}
+.viewport{position:relative}.screen{position:relative;isolation:isolate;grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);padding:12px max(12px,3%);gap:11px}.scenery{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#e6c49b}.scenery svg{width:100%;height:100%}.stage{background:none;border:0;border-radius:0;overflow:visible;min-height:330px}.camera>svg{overflow:visible}.stage-label{background:#5c4033;color:#fff4df;border:2px solid #fff8;top:1px;left:0}.coach{left:0;right:0;background:#fffcf6;color:#3b2a20;border:3px solid #5c4033;border-radius:16px;box-shadow:0 4px 0 #5c40336b;font-weight:700;padding:8px 9px}.coach strong{color:#9e2820}.coach.hint{background:#eef7ec;border-color:#6b8e6e}
+.panel{background:#fffcf6f8;border:3px solid #fff;border-radius:22px;box-shadow:0 12px 34px #5c40334a;animation:panel-in .35s ease-out both}.screen[data-screen=intro] .panel{align-self:center;text-align:center;width:min(100%,400px);justify-self:center}.screen[data-screen=intro] .panel h1{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.12;color:#9e2820;letter-spacing:-.03em}.screen[data-screen=intro] .panel h1 span{display:inline;color:inherit}.cover-logo{width:64px;height:52px;object-fit:contain;margin:0 auto 7px;background:#fff;border-radius:10px}.intro-form input{text-align:center;font-weight:800;border:2px solid #c5a58a;border-radius:12px}.avatar-row{justify-content:center}.avatar{width:47px;height:47px;border-radius:50%;overflow:hidden;border:2px solid #5c4033}.avatar[aria-pressed=true]{border:3px solid #c8372d}.eyebrow{display:inline-block;letter-spacing:.025em;text-transform:none;background:#9e2820;color:white;padding:4px 9px;border-radius:10px}.panel h2{font-size:clamp(1.12rem,3vw,1.38rem);color:#5c4033;letter-spacing:0}.instructions{border-left:5px solid #f2b544;border-radius:12px;background:#fff1c9;padding:7px 10px;font-weight:750}.next{border:0;border-radius:15px;box-shadow:0 4px 0 #9e2820;font-weight:900}.next:disabled{background:#cdbdac;box-shadow:0 4px 0 #a89988;color:#49372d}.quiet{border:2px solid #6b8e6e;background:#eef7ec;border-radius:14px}.choice,.tile{border:2px solid #c5a58a;border-radius:13px}.tile.zone{border-style:dashed}.footer{background:#fdf6ec;color:#755746;font-weight:700}.actor-body .j-face{transform-origin:100px 103px}.actor-body .j-uaR{transform-origin:130px 160px;animation:hello 3s ease-in-out infinite}.stage[data-reaction=good] .actor-body .j-uaR{animation:cheer-arm .55s ease-out}.actor-body .j-hd{transform-origin:100px 148px;animation:nod 4s ease-in-out infinite}.stage[data-reaction=bad] .actor-body .j-hd{animation:shake .38s ease-out}.curtain{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden}.curtain::before,.curtain::after{content:'';position:absolute;inset:0 50% 0 0;background:repeating-linear-gradient(90deg,#c8372d 0 46px,#b02e25 46px 50px);animation:open-left .48s ease-in both}.curtain::after{inset:0 0 0 50%;animation-name:open-right}
+@keyframes panel-in{from{opacity:.65;transform:translateY(8px)}}@keyframes hello{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(-25deg)}}@keyframes cheer-arm{40%{transform:rotate(-104deg)}}@keyframes nod{50%{transform:rotate(2deg)}}@keyframes open-left{to{transform:translateX(-102%)}}@keyframes open-right{to{transform:translateX(102%)}}
+.sequence-tray,.ledger,.stock-board,.garnish-tray{display:grid;gap:5px}.sequence-tray{grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0}.sequence-tray li,.ledger div,.stock-board,.garnish-tray{border:2px dashed #c5a58a;border-radius:12px;background:#fff1c9;padding:6px;font-size:.73rem;font-weight:800}.sequence-tray li.filled,.ledger div.filled{background:#eef7ec;border-color:#6b8e6e}.sequence-tray b{display:block;color:#9e2820}.ledger{grid-template-columns:repeat(3,minmax(0,1fr))}.ledger div{line-height:1.2}.ledger strong{display:block}.stamp{background:#eef7ec;border-color:#6b8e6e;color:#34573b}.choice:disabled:not(.done){opacity:.51}.stock-board{display:flex;align-items:center;gap:8px}.stock-board svg{width:38px;flex:none}.stock-board p{flex:1}.stock-board output{font-size:1rem;color:#9e2820}.stock-ticks{width:100%;height:23px}.stock-ticks svg{width:100%;height:100%}.garnish-tray{grid-template-columns:1fr 1fr;align-items:center}.garnish-tray .choice{min-height:44px}.garnish-tray svg.live-bowl{width:100%;max-height:112px}.garnish-tray .choice+.choice{margin-top:4px}.audit-form{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:.75rem;font-weight:800}.audit-form input{width:65px;min-height:44px;border:2px solid #c5a58a;border-radius:9px;padding:5px;background:white}.audit-form button:disabled{opacity:.55}
+@media(max-width:960px){#app{border-radius:0}}
+.screen[data-screen=intro] .coach,.screen[data-screen=intro] .stage-label{display:none}
+@media(max-width:590px){.top{height:46px;gap:5px;padding:0 91px 0 5px;flex-wrap:nowrap}.brand img{width:26px;height:25px}.toggle{right:5px;padding:0 6px}.hud{order:0;border:0;padding:0;gap:5px}.hud .clock{font-size:.73rem;padding:4px}.hud .clock svg{display:none}.hud .meter{font-size:.57rem}.screen{padding:8px;gap:5px;grid-template-columns:minmax(0,1fr)}.stage{min-height:0;height:132px}.screen[data-screen=intro] .stage,.screen[data-screen=result] .stage{height:148px}.stage-label{font-size:.56rem}.coach{padding:4px 7px;background:#fffcf6f5}.panel{padding:9px 10px}.screen[data-screen=intro] .panel{width:100%}.cover-logo{width:43px;height:34px;margin-bottom:3px}.screen[data-screen=intro] .panel h1{margin-bottom:6px}.scenery svg{min-height:380px}}
+</style>
+<style>
+.screen[data-screen=intro] .actions{justify-content:center}
+.top:not([hidden]){padding-right:10px}
+.top:not([hidden]) .toggle{position:static;flex:none;order:2}
+.top:not([hidden]) .hud{min-width:0;flex:1}
+.screen[data-screen=result] .stage{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;min-width:0;overflow:clip}
+.screen[data-screen=result] .stage-label{position:static;grid-row:1;justify-self:start}
+.screen[data-screen=result] .camera{position:relative;grid-row:2;min-height:0}
+.screen[data-screen=result] .coach{position:relative;inset:auto;grid-row:3}
+@media(max-width:590px){
+  .top:not([hidden]){padding-right:5px}
+  .screen[data-screen=result] .stage{height:auto;grid-template-rows:auto clamp(98px,30vw,142px) auto}
+  .screen[data-screen=task] .stage,.screen[data-screen=prologue] .stage{display:grid;grid-template-rows:auto clamp(98px,27vw,135px) auto;gap:5px;height:auto}
+  .screen[data-screen=task] .stage-label,.screen[data-screen=prologue] .stage-label{position:static;justify-self:start}
+  .screen[data-screen=task] .camera,.screen[data-screen=prologue] .camera{position:relative;min-height:0}
+  .screen[data-screen=task] .coach,.screen[data-screen=prologue] .coach{position:relative;inset:auto}
+}
+@media(max-width:350px){.hud .meter{font-size:.52rem}.hud{gap:3px}}
+.hunt-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
+.hunt-list li{display:grid;justify-items:center;align-content:center;gap:2px;min-height:56px;padding:3px;border:2px solid #eadcc6;border-radius:12px;background:#fff7de;text-align:center;font-size:.68rem;font-weight:850;line-height:1.15}
+.hunt-list svg{width:29px;height:29px}.hunt-list li.found{background:#eaf3e6;border-color:#789677;color:#34573b}.hunt-list .hunt-check{display:none}.hunt-list li.found .hunt-check{display:inline}
+.hunt-board{width:100%;display:block;border:2px solid #86563e;border-radius:12px;overflow:hidden;background:#bc936b}
+.hunt-spot{cursor:pointer;outline:none;touch-action:manipulation}.hunt-spot .hunt-ring{opacity:0;pointer-events:none}.hunt-spot:focus-visible .hunt-ring{opacity:1;stroke:#fff6ba}.hunt-spot[data-found=true]{cursor:default}.hunt-spot[data-found=true] .hunt-ring{opacity:1;stroke:#def8b8}.hunt-spot[data-found=true] .hunt-object{opacity:.63}.hunt-spot .hunt-tick{display:none;pointer-events:none}.hunt-spot[data-found=true] .hunt-tick{display:block;animation:star-in .35s both;transform-box:fill-box;transform-origin:center}.hunt-spot[data-miss=true] .hunt-ring{opacity:1;stroke:#ffc5ad}.hunt-spot[data-miss=true] .hunt-object{animation:shake .3s}
+.hunt-status{display:flex;justify-content:space-between;gap:6px;font-size:.75rem;font-weight:850;color:#5c4033}
+</style>
+</head>
+<body>
+<main id="app" aria-label="Gudang Siaga Washoku Sato">
+  <header class="top" id="top">
+    <div class="brand"><img id="logo" alt="Washoku Sato"><div><b>Washoku Sato</b><small>Pelatihan Pimpinan Shift</small></div></div>
+    <div class="hud" id="hud" hidden></div>
+    <button class="toggle" id="bgm" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l11-2v11M9 17c0 3-6 4-6 1s6-4 6-1zm11-2c0 3-6 4-6 1s6-4 6-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>BGM OFF</span></button>
+  </header>
+  <div class="viewport" id="viewport">
+    <div class="screen" id="screen">
+      <div class="scenery" id="scenery" aria-hidden="true"></div>
+      <div class="stage" id="stage" aria-hidden="true"><div class="camera" id="camera"></div><div class="stage-label" id="angle"></div><div class="coach" id="coach"></div></div>
+      <section class="panel" id="panel" aria-label="Aktivitas shift"></section>
+    </div>
+  </div>
+  <footer class="footer" id="copyright"></footer>
+</main>
+<script>
+'use strict';
+const LOGO = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCABXAGoDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKa8iRoXkdUUdSxwBXGeLPHsOjs9lpyrcXo4Zj9yI+/qfavML/AFfUNUlMt/eSzsezN8o+i9BXPUxEYOy1Z7WCyStiI883yxf3v5Ht83ibQ7d9suq2isO3mg1YtdX02+/49b+2mJ7JKCfyr556mnhin3eCOhFY/W32PSlw5TtpN39D6QorxPw/441fR5FSWZry07xSnJA/2W6ivXNH1mz1yxW6s5Ny9GQ/eQ+hFdNOtGptueJjssrYR3lrHujQooorU84KKKKACiiigArkPHvidtD05bW0bF9dAhWH/LNO7fXsP/rV19eC+KtWOr+JLy5BJjVzFH7KvA/qfxrDEVOSGm7PXybBrE4i81eMdf8AIyyXlbIDMc9cZyTSCGWQEpFIwUZO1CcD1qew1GXTpJGi2lnXAz/CR0Ye45/OrceuvFcPKbdNpfeiLIyKny7NvHUbegP+Neckup9pKVRN8sfxKVvZzTrJtR8pEZVGwkuAQOPz/SolheQK2xgjME37Ttz9avJq8kSwbECtFCId5c5IDKR/6Dj8TSHVme3MPlrknGQ5xt378bemc9+uKegr1b7FSaB4JpIsM2xyu4KecEjP6GtLw5r9zoWrRXcRJh+7NGDw6/4jtTH1ySS5muJIY/MlA/iIAYBgCB9GPHTvWWPlXA9KL2d4g4e1puFWOjR9G21xFd2sVzA4eKVQ6MO4NS1w/wAMdRa40CSxkfc9rJ8uT/A3I/XNdxXqQlzxUj89xdB4evKk+jCiiirOcKKKKAIrhiltK46qhI/Kvm9CWG4k/Mcn8a+k3UOjIejDBr52u7ZrPUJ7Z15hlKMv0NcWL6H1HDckvaLrp+p3OrwynSpH0Kx0q90QWwHyxhp4Tjl277geayvCgs9M0+513UbdJ4fNjtIkkUMCWILtz6LUcOvaJpy3NzpOl3cF9cQNDtknDQxhupHc/jUf/CV3NlpOn6do7yWkdvGfOZlUmWQnJPQ8elZOUb81zvjQrOk6Sjo2tXo7db2vr0utyC/Wbwp4lvIoI4JQhIj8+MSKY2wVOD7Y5+tbfjDVHtbextobOwRLzT0llK2yhtzZztPasHXdaGuwWMs0b/2hDEYriY42yjPynjv1pNf1eLWGsDHC8f2azS2beR8xXPIx2qXJJNJm8aEpzpTqx1V7/LZ/qjZ1W7j8JNa6Zp9jZyT+QktzcXEIkaRm7DPRao+JbO1k07StbtLdLUagjiW3j+4rqcEr6A07+3dJ1O0tk16wupLm2jESXNrIFMiDoGB9PWs/XNZ/tZ7aKC3FrY2kfl28AbO0dyT3JpykrP8AAVCjUU43i01fmfR7+fezXY6X4VyP/b19H/AbYEj3Df8A1zXrFeY/Cm2JuNRu8cKixZ9yST/IV6dXZhv4aPmM8aeNlby/IKKKK3PJCmTO0cEkiJvZVJC7gNx9MnpT6bJGk0TRSIrxuCrKwyCD2NA1vqc8fEOqBsHQl/8ABhF/jXC6/pMF7q02o3839l/aG4ijX7UWYDlsx5x+Nej/APCL6DnP9jWP/fhf8KB4c0uFJTY2kVjO6FBcWyBHXPoRWE6bkrS1/r5HrYfHUsPLmpLlb00/4LkvwZ5MuhaK/wDzH5+v/QMm/wAKm/4RvRS2B4guOf8AqGTf4U7Wr3xZ4ev2tbrVbwrz5cu/KyL6is0eLPEI/wCYxddf7w/wrkbpp2a/r7z6SMMVUipwqXT81/8AIGx/wiejbc/2/c4x/wBA2X/Cnp4Q0Zxka9c/+C6T/CsX/hMPEX/QXuPzH+FPHjLxEo/5Cs34hf8ACjmpdv6+8l4fMOlT8V/8gbkfgjSZGwNbuj/24OP6VYX4faYcn+2rnA5ObQiudXxr4jA/5Ckn4qv+Fd14atPEGvWMkmvXkq2E6FVgChHkB7kjkD+daQ9lN2Uf6+85MU8dhoc9Sskvlf5e6jmtN8Xv4XWbTNOsIbqBZWYXMku0y/7WB09q6Twz49udd19NNlsIoVaNnLpISeK0f+FeeGsgixYYGB+9b/GrWl+DdE0bUBfWVsyXAUqGMjHg9eCa0hTqxa10PPxOLy6rCTUHztbvv33N+iiiuo8EKKZJLHDG0krqiL1ZjgD8a4vSvE91DZaNFJIlyZhEs5fcZB5jMFbd06AEDqfaplNRdmb0sPOrFyj0/wCD/kdvRXG2vi+6lhRplso2nt1lh2l32MXCbGA5JOeMehHvTR4xvntftCWttthg86cMzAnEzRkL6fdzz9Kn2sTb+z6/byOp1DTbPVbVra9t0miPZh0PqD2NcFqvwtGWfSb3aO0VwM4+jD/CtxfE+pTNeG306N0iMqRq0gVgyMF+bJ5zycADsO9NTxbdTzwRW1tDP+7V5W5j3ZkKEKGIwV2nOc88e9Zz9nP4jqw313DfwnZdrq3z7HBN8PPEqNj7JE3PBWZatWvw016eQCdra2TuS+8/kK6nxdfXltrMi29xdxpHYLIGim2JC5kKiRx/Eo4zweBV8eJNQa+uoIbKGZLdmiy0gQs6x7g2Sfuk8Yx0Oc1l7KkpWdz0XmWOlTUo8uq/rd26jNE+H+k6SyzTBr24XkNKPlB9l/xzXWVx0XiW9lvLF3ntIYRFcG5R0ZNrR7cg55yAe2e9S2Hiyae7it7hLdQbgxtKNyLtMJkUgNyDxjn61vCUI6I8nEUcXWbnUfM/+H/y6HWUVyFp4rvbq1e5KWUEMdrDKzOXYl5QdqgAdM/nmo/+Eu1BrWSSO2td1vBcTTbyw3eVIFIUdsg9+nvVe1iZfUK17W/rc7OisTRL+8vNR1ZLiWBoobgJEi/eUbFPPtz+ea26tO6uctSm6cuV/wBXI54IbqFobiGOWJvvJIoZT+BqNrG0aVZWtYDIgCq5jGVA6AH2oooshKUlsyvZ6HptlY/Y4rSEwkAMHQMXx03ev41Z+w2gUqLWDaV2keWMEZzj6Z5oooskN1Jyd2xr6dYySSyPZ27PKNsjNEpLj0JxyKDp9k3k5s7c+R/qsxL+7/3eOPwoooshc8u5K0ELszPFGzMmxiVBJX0Pt7VEdOsTJ5hs7cvs8vd5S524xt6dMdqKKLIFKS2YDTrIRxRiztwkRJjXylwmeuOOKT+zLAQ+SLG28rIbZ5S7cjocY7UUUWQc8u482NoYniNrAY3UKyeWMMB0BHcCgWNoqlVtYApUoQIxgqeo+hooosg55dxyW0EczzJDGsrgBnVAGYDoCe+Kloopibb3P//Z';
+const $ = (selector, scope = document) => scope.querySelector(selector);
+const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const storageKey = 'ws_shift_state_v1';
+const ramenArt = (() => {
+const esc = escapeHtml;
+const clampN=(v,a,b)=>Math.max(a,Math.min(b,v)),rand=(a,b)=>a+Math.random()*(b-a);
+function hx(c){c=c.replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');const n=parseInt(c,16);return[n>>16&255,n>>8&255,n&255]}
+function toHex(r,g,b){return'#'+[r,g,b].map(v=>clampN(Math.round(v),0,255).toString(16).padStart(2,'0')).join('')}
+function shade(c,a){const[r,g,b]=hx(c);const t=a<0?0:255,p=Math.abs(a);return toHex(r+(t-r)*p,g+(t-g)*p,b+(t-b)*p)}
+let UID=0;
+const UNI={top:'sato',tc:'#F6EEE0',trim:'#6B3F2A',ap:'#5B3424',bc:'#25222A',sc:'#19161C'};
+const LOOK={
+ Lm:{...UNI,skin:'#F4C6A2',hair:'side',hc:'#221B22'},
+ Lf:{...UNI,skin:'#F6CDA9',hair:'bob',hc:'#2A1E22',acc:['clip']},
+ K:{...UNI,skin:'#E6B088',hair:'side',hc:'#A9A29C',acc:['glasses','mustache']},
+ R:{...UNI,skin:'#D9A27A',hair:'side',hc:'#1E1A22',hat:'band'},
+ B:{...UNI,skin:'#F4C6A2',hair:'part',hc:'#2A2026'},
+ S:{...UNI,skin:'#EDBE97',hair:'buntop',hc:'#231B20'},
+ G:{top:'casual',tc:'#9ED3EE',trim:'#7DB9DA',bc:'#4E6796',sc:'#F3EFE8',skin:'#F6CDA9',hair:'pony',hc:'#7A4B2E'}
+};
+const TORSO='M80 148C88 142 112 142 120 148C132 156 137 174 137 196C137 216 135 232 129 241C118 248 82 248 71 241C65 232 63 216 63 196C63 174 68 156 80 148Z';
+const HEAD='M100 40C138 40 158 66 158 98C158 130 134 151 100 151C66 151 42 130 42 98C42 66 62 40 100 40Z';
+
+function hairOf(L,u){const g=`url(#${u}hr)`;
+ const sideX=`<path d="M44 92C42 100 43 108 46 114L50 112C48 104 48 98 49 92Z" fill="${g}"/><path d="M156 92C158 100 157 108 154 114L150 112C152 104 152 98 151 92Z" fill="${g}"/>`;
+ switch(L.hair){
+  case'side':return{b:'',fd:'M41 106C33 62 60 30 101 30C143 30 168 58 160 106C157 92 152 80 144 71C128 79 104 80 88 68C80 77 66 81 55 77C48 86 43 96 41 106Z',x:sideX,sh:'M62 54C78 41 106 36 126 43'};
+  case'part':return{b:'',fd:'M41 106C33 62 60 30 101 30C143 30 168 58 160 106C156 90 150 80 140 72C124 70 108 62 98 50C90 64 70 78 52 82C46 90 43 98 41 106Z',x:sideX,sh:'M108 40C122 40 136 46 144 56'};
+  case'bob':return{b:`<path d="M36 104C30 52 66 28 102 28C140 28 172 54 164 106L166 140C162 152 146 153 138 144L62 144C54 153 38 152 34 140Z" fill="${g}"/>`,
+   fd:'M31 108C27 54 66 30 102 30C140 30 175 54 169 108L167 140C163 151 148 152 144 141C142 124 146 110 150 98C147 88 141 81 133 77C119 85 104 87 92 81C80 89 65 91 55 87C54 102 56 124 56 141C52 152 37 151 33 140Z',noOcc:1,
+   x:(L.acc||[]).includes('clip')?'<path d="M126 50l14 6l-14 7z" fill="#FF9FB8"/><circle cx="127" cy="56.5" r="3" fill="#fff"/>':'',sh:'M68 52C84 41 106 38 126 43'};
+  case'pony':return{b:`<path d="M134 80C170 80 182 116 174 152C170 174 154 186 145 178C159 162 162 134 151 110Z" fill="${g}"/>`,
+   fd:'M41 104C35 60 64 32 101 32C140 32 166 60 159 104C156 92 150 82 141 75C126 84 102 84 86 72C78 82 63 88 52 86C46 92 43 98 41 104Z',
+   x:`<path d="M45 90C41 104 42 118 47 128L52 125C48 114 48 102 51 90Z" fill="${g}"/><circle cx="146" cy="70" r="5" fill="#F2B544"/>`,sh:'M62 56C78 43 104 39 124 44'};
+  case'buntop':return{b:`<circle cx="100" cy="20" r="19" fill="${g}"/><path d="M88 14Q100 6 112 14" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+   fd:'M41 104C34 62 62 32 100 32C138 32 166 62 159 104C152 88 140 78 124 74C110 84 92 84 80 76C68 82 52 92 41 104Z',
+   x:`<path d="M45 92C41 104 42 116 46 124L51 121C48 112 48 102 50 92Z" fill="${g}"/><path d="M155 92C159 104 158 114 154 120L149 117C152 110 152 102 150 92Z" fill="${g}"/><rect x="88" y="31" width="24" height="7" rx="3.5" fill="#C8372D"/>`,sh:'M64 56C80 43 104 39 124 44'};
+ }return{b:'',fd:'',x:'',sh:''}}
+function hatOf(L){if(L.hat!=='band')return{b:'',f:''};
+ return{b:`<path d="M152 66C168 60 180 66 184 80C174 76 166 76 158 80Z" fill="#EDE8E0"/><path d="M154 72C168 78 172 94 166 106C160 96 154 88 148 84Z" fill="#fff"/>`,
+  f:`<path d="M42 82C64 64 136 64 158 82L158 70C136 52 64 52 42 70Z" fill="#fff"/><path d="M42 76C64 58 136 58 158 76" stroke="#C8372D" stroke-width="3.4" fill="none"/><path d="M42 82C64 64 136 64 158 82" stroke="#E4DED4" stroke-width="2" fill="none"/><circle cx="156" cy="72" r="8" fill="#F2EEE8"/>`}}
+
+const INK='#2A1F2E';
+const EXP={smile:['open','normal','smile'],happy:['happy','normal','grin'],laugh:['happy','raised','laugh'],wow:['wide','raised','wow'],sad:['open','sad','frown'],worry:['open','sad','wavy'],glow:['open','raised','smile'],flat:['half','normal','flat']};
+function eye(kind,x,L){const open=()=>`<ellipse cx="${x}" cy="104" rx="6.2" ry="8.2" fill="${INK}"/><circle cx="${x+2.2}" cy="100.6" r="2.2" fill="#fff"/>`;
+ switch(kind){case'wide':return`<ellipse cx="${x}" cy="103" rx="10" ry="11.5" fill="#fff" stroke="${INK}" stroke-width="2.6"/><circle cx="${x}" cy="104" r="4.6" fill="${INK}"/><circle cx="${x+1.6}" cy="102" r="1.6" fill="#fff"/>`;
+  case'happy':return`<path d="M${x-8.5} 106Q${x} 96 ${x+8.5} 106" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  case'half':return open()+`<path d="M${x-11} 90H${x+11}V104Q${x} 100 ${x-11} 104Z" fill="${L.skin}"/><path d="M${x-9.5} 103.5Q${x} 100 ${x+9.5} 103.5" stroke="${INK}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
+  default:return open()}}
+const BROW={normal:'<path d="M73 87Q80 84 87 86"/><path d="M113 86Q120 84 127 87"/>',raised:'<path d="M73 83Q80 79 87 81"/><path d="M113 81Q120 79 127 83"/>',sad:'<path d="M73 86Q80 85 87 81"/><path d="M113 81Q120 85 127 86"/>'};
+const MOUTH={
+ smile:`<path d="M89 120Q100 135 111 120Q100 123 89 120Z" fill="#8E2C3E"/><path d="M93.5 128.5Q100 133 106.5 128.5Q100 125.5 93.5 128.5Z" fill="#F57C8B"/>`,
+ grin:`<path d="M87 120.5Q100 141 113 120.5Q100 125 87 120.5Z" fill="#8E2C3E"/><path d="M89.5 121.5Q100 125.5 110.5 121.5L109.4 125Q100 128 90.6 125Z" fill="#fff"/><path d="M93 132Q100 137 107 132Q100 128.5 93 132Z" fill="#F57C8B"/>`,
+ laugh:`<path d="M84 118Q100 147 116 118Q100 123.5 84 118Z" fill="#8E2C3E"/><path d="M87 119Q100 123 113 119L111.5 123Q100 126.5 88.5 123Z" fill="#fff"/><path d="M92 134Q100 141 108 134Q100 129.5 92 134Z" fill="#F57C8B"/>`,
+ wow:'<ellipse cx="100" cy="128" rx="7" ry="9" fill="#8E2C3E"/><ellipse cx="100" cy="132" rx="4.5" ry="3.5" fill="#F57C8B"/>',
+ frown:`<path d="M91 130Q100 121 109 130" stroke="${INK}" stroke-width="4.2" fill="none" stroke-linecap="round"/>`,
+ flat:`<path d="M92 127L108 127" stroke="${INK}" stroke-width="4.2" fill="none" stroke-linecap="round"/>`,
+ wavy:`<path d="M87 128q3.25-4.5 6.5 0t6.5 0t6.5 0t6.5 0" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`};
+function faceSVG(ex,L){const[e,b,m]=EXP[ex]||EXP.smile;const bl=(ex==='happy'||ex==='laugh')?.62:.48;const acc=n=>(L.acc||[]).includes(n);
+ let s=`<ellipse cx="66" cy="119" rx="12" ry="7.5" fill="#FF8C98" opacity="${bl}"/><ellipse cx="134" cy="119" rx="12" ry="7.5" fill="#FF8C98" opacity="${bl}"/>`;
+ s+=`<g class="j-eyes">${eye(e,80,L)}${eye(e,120,L)}</g><g stroke="${shade(L.hc,-.12)}" stroke-width="4.4" stroke-linecap="round" fill="none">${BROW[b]}</g><g class="j-mouth">${MOUTH[m]}</g>`;
+ if(acc('mustache'))s+=`<path d="M82 117Q91 109 100 113.5Q109 109 118 117Q109 121.5 100 118Q91 121.5 82 117Z" fill="#8E8781"/>`;
+ if(ex==='sad'||ex==='wow'||ex==='worry')s+=`<path d="M150 ${L.hat?92:70}q9 13 0 18q-9-5 0-18z" fill="#8FD8FF" opacity=".95"/>`;
+ if(acc('glasses'))s+=`<g fill="#fff" fill-opacity=".2" stroke="#6B4A2A" stroke-width="3.6"><circle cx="80" cy="104" r="14"/><circle cx="120" cy="104" r="14"/></g><path d="M94 102H106" stroke="#6B4A2A" stroke-width="3.4"/><path d="M71 99l5-5M111 99l5-5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>`;
+ return s}
+
+function charSVG(L,o={}){
+ const u='c'+(++UID),ex=o.ex||'smile',acc=n=>(L.acc||[]).includes(n);
+ const sk=L.skin,skL=shade(sk,.2),skD=shade(sk,-.17),skDD=shade(sk,-.33);
+ const hc=L.hc,hcL=shade(hc,.14),hcD=shade(hc,-.16);
+ const tc=L.tc,tcL=shade(tc,.25),tcD=shade(tc,-.1),tcDD=shade(tc,-.3),tr=L.trim,trD=shade(tr,-.2);
+ const bc=L.bc,bcD=shade(bc,-.25),H=hairOf(L,u),HT=hatOf(L),shoeC=L.sc,soleC=shade(L.sc,L.top==='casual'?-.15:-.35);
+ let s=`<svg viewBox="${o.vb||'0 0 200 320'}" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg"><defs>
+<radialGradient id="${u}sk" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="${skL}"/><stop offset=".55" stop-color="${sk}"/><stop offset="1" stop-color="${skD}"/></radialGradient>
+<linearGradient id="${u}tp" gradientUnits="userSpaceOnUse" x1="62" y1="150" x2="140" y2="200"><stop offset="0" stop-color="${tcL}"/><stop offset=".55" stop-color="${tc}"/><stop offset="1" stop-color="${tcD}"/></linearGradient>
+<linearGradient id="${u}hr" gradientUnits="userSpaceOnUse" x1="70" y1="20" x2="130" y2="160"><stop offset="0" stop-color="${hcL}"/><stop offset=".55" stop-color="${hc}"/><stop offset="1" stop-color="${hcD}"/></linearGradient>
+<radialGradient id="${u}gs"><stop offset="0" stop-color="#2B1E3A" stop-opacity=".32"/><stop offset="1" stop-color="#2B1E3A" stop-opacity="0"/></radialGradient>
+<clipPath id="${u}tc"><path d="${TORSO}"/></clipPath><clipPath id="${u}fc"><path d="${HEAD}"/></clipPath></defs>`;
+ s+=`<ellipse class="j-sh" cx="100" cy="307" rx="54" ry="10" fill="url(#${u}gs)"/><g class="j-rt">`;
+ const leg=(side,x)=>{const sh=x+5,dir=side==='L'?-1:1;
+  return`<g class="j-th${side}"><path d="M${x} 236L${x} 263" stroke="${bc}" stroke-width="22" stroke-linecap="round"/><path d="M${sh} 238L${sh} 262" stroke="${bcD}" stroke-width="7" stroke-linecap="round" opacity=".55"/><g class="j-sh${side}"><path d="M${x} 265L${x} 290" stroke="${bc}" stroke-width="20" stroke-linecap="round"/><path d="M${sh} 267L${sh} 289" stroke="${bcD}" stroke-width="6.5" stroke-linecap="round" opacity=".55"/>
+  <path d="M${x-16+dir*2} 304C${x-17+dir*2} 293 ${x-10} 285 ${x+1} 285C${x+12} 285 ${x+19+dir*2} 293 ${x+18+dir*2} 304Z" fill="${shoeC}"/><path d="M${x-8} 290C${x-3} 287 ${x+4} 287 ${x+9} 290" stroke="#fff" stroke-width="2.6" opacity=".35" fill="none" stroke-linecap="round"/><rect x="${x-18+dir*2}" y="300" width="38" height="7.5" rx="3.75" fill="${soleC}"/></g></g>`};
+ s+=leg('L',90)+leg('R',110);
+ s+=`<g class="j-up"><g class="j-hb">${H.b+HT.b}</g>`;
+ s+=`<path d="M70 230C80 240 120 240 130 230L132 252C124 262 76 262 68 252Z" fill="${bc}"/>`;
+ s+=`<path d="M89 126H111L112 154H88Z" fill="${skD}"/><path d="M89 126H111L111 138Q100 146 89 138Z" fill="${skDD}" opacity=".55"/>`;
+ /* torso */
+ s+=`<g clip-path="url(#${u}tc)"><path d="${TORSO}" fill="url(#${u}tp)"/>`;
+ if(L.top==='sato')s+=`<path d="M101 158L82 178L84 246H93L91 182L109 164Z" fill="${tr}"/><path d="M84 182L86 246H89L87.5 182Z" fill="${trD}" opacity=".5"/>`;
+ if(L.top==='casual')s+=[176,198,220].map(y=>`<circle cx="100" cy="${y}" r="3" fill="#fff"/>`).join('');
+ s+=`<ellipse cx="148" cy="204" rx="28" ry="74" fill="${tcDD}" opacity=".28"/><ellipse cx="74" cy="170" rx="11" ry="28" fill="#fff" opacity=".18"/><ellipse cx="100" cy="146" rx="28" ry="11" fill="#000" opacity=".1"/></g>`;
+ if(L.top==='sato'){
+  s+=`<g transform="translate(119 183)"><circle r="11.5" fill="#C8372D"/><circle r="11.5" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1"/><text y="-3.2" font-size="3.8" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif">washoku</text><text y="3.8" font-size="7.4" font-weight="900" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif">SATO</text><path d="M-15 8.6H15M-14 10.8H14" stroke="#C8372D" stroke-width="1.1"/></g>`;
+  if(o.tag){const t=esc(String(o.tag).slice(0,8));s+=`<rect x="105" y="201" width="28" height="10" rx="2.8" fill="#fff" stroke="#D9CBB3" stroke-width=".8"/><text x="119" y="208.4" font-size="${t.length>5?5:6}" text-anchor="middle" fill="#5C4033" font-weight="800" font-family="Arial,sans-serif">${t}</text>`}
+  s+=`<path d="M82 143C90 153 110 153 118 143L121 152C111 163 89 163 79 152Z" fill="${tr}"/><path d="M110 152C114 150 118 148 121 152C116 157 112 159 108 160Z" fill="${trD}" opacity=".6"/>`;
+  /* apron pinggang */
+  const ap=L.ap,apD=shade(ap,-.22),apL=shade(ap,.18);
+  s+=`<path d="M60 226Q100 234 140 226L145 290Q100 298 55 290Z" fill="${ap}"/><path d="M120 231Q132 230 140 226L145 290Q134 293 124 294Z" fill="${apD}" opacity=".45"/><path d="M66 238Q72 262 66 284" stroke="${apL}" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/><path d="M100 236V294" stroke="${apD}" stroke-width="2" opacity=".5"/>
+  <path d="M58 220Q100 228 142 220L142 230Q100 238 58 230Z" fill="${apD}"/>`;
+ }
+ if(L.top==='casual')s+=`<path d="M84 145L100 166L116 145L121 152L100 174L79 152Z" fill="#fff"/><path d="M66 232Q100 240 134 232L132 246Q100 254 68 246Z" fill="#3F557F"/>`;
+ /* lengan: lengan pendek krem + manset cokelat */
+ const arm=(side,x)=>{const sd=4.5;
+  let ua=`<path d="M${x} 160L${x} 190" stroke="${sk}" stroke-width="18" stroke-linecap="round"/><path d="M${x+sd} 163L${x+sd} 189" stroke="${skD}" stroke-width="6" stroke-linecap="round" opacity=".55"/>`;
+  ua+=`<path d="M${x} 158L${x} 176" stroke="${tc}" stroke-width="24" stroke-linecap="round"/><path d="M${x+5} 158L${x+5} 176" stroke="${tcDD}" stroke-width="7" stroke-linecap="round" opacity=".35"/><path d="M${x} 177L${x} 183" stroke="${tr}" stroke-width="24"/>`;
+  let fa=`<path d="M${x} 193L${x} 216" stroke="${sk}" stroke-width="16" stroke-linecap="round"/><path d="M${x+sd} 195L${x+sd} 215" stroke="${skD}" stroke-width="5" stroke-linecap="round" opacity=".55"/><ellipse cx="${x}" cy="222" rx="10.8" ry="11.4" fill="url(#${u}sk)"/><path d="M${x+5} 216Q${x+10} 222 ${x+6} 230" stroke="${skD}" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>`;
+  return`<g class="j-ua${side}">${ua}<g class="j-fa${side}">${fa}</g></g>`};
+ s+=arm('L',70)+arm('R',130);
+ /* kepala */
+ s+=`<g class="j-hd"><circle cx="44" cy="103" r="11.5" fill="${sk}"/><circle cx="45.5" cy="104" r="6" fill="${skD}"/><circle cx="156" cy="103" r="11.5" fill="${skD}"/><circle cx="154.5" cy="104" r="6" fill="${skDD}" opacity=".7"/>`;
+ s+=`<path d="${HEAD}" fill="url(#${u}sk)"/><g clip-path="url(#${u}fc)"><ellipse cx="152" cy="112" rx="32" ry="58" fill="${skD}" opacity=".45"/><ellipse cx="100" cy="160" rx="60" ry="18" fill="${skD}" opacity=".35"/>${H.noOcc?'':`<path d="${H.fd}" transform="translate(2 8)" fill="${skDD}" opacity=".3"/>`}</g>`;
+ s+=`<g class="j-face">${faceSVG(ex,L)}</g><g class="j-hf"><path d="${H.fd}" fill="url(#${u}hr)"/>${H.x}${H.sh?`<path d="${H.sh}" stroke="#fff" stroke-opacity=".3" stroke-width="5" fill="none" stroke-linecap="round"/>`:''}${HT.f}</g></g></g></g></svg>`;
+ return s}
+const LANT=(x,y,c='#E8503F')=>`<g transform="translate(${x} ${y})"><path d="M0 -20V12" stroke="#5C4033" stroke-width="1.5"/><rect x="-6" y="11" width="12" height="4" rx="1" fill="#3A2A20"/><ellipse cx="0" cy="30" rx="13" ry="16" fill="${c}"/><path d="M-12 24H12M-13 30H13M-12 36H12" stroke="#0002" stroke-width="1.2"/><ellipse cx="-4" cy="24" rx="3" ry="6" fill="#fff" opacity=".28"/><rect x="-6" y="45" width="12" height="4" rx="1" fill="#3A2A20"/><path d="M0 49V56" stroke="#F2B544" stroke-width="2"/><ellipse cx="0" cy="30" rx="26" ry="30" fill="#FFB35A" opacity=".2" class="beam"/></g>`;
+const NOREN=(x,y,w,h=74)=>`<g transform="translate(${x} ${y})"><rect x="-4" y="-6" width="${w+8}" height="8" rx="3" fill="#5C4033"/>${[0,1,2].map(i=>`<path d="M${i*w/3+1.5} 2H${(i+1)*w/3-1.5}V${h}Q${i*w/3+w/6} ${h+4} ${i*w/3+1.5} ${h}Z" fill="#C8372D"/><path d="M${i*w/3+4} 4V${h-4}" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>`).join('')}<circle cx="${w/2}" cy="${h*.42}" r="15" fill="#FFF6EC"/><text x="${w/2}" y="${h*.42-2}" font-size="5" text-anchor="middle" fill="#C8372D" font-family="Arial">washoku</text><text x="${w/2}" y="${h*.42+7}" font-size="9.5" font-weight="900" text-anchor="middle" fill="#C8372D" font-family="Arial">SATO</text></g>`;
+const WIN=(x,y,w,h)=>`<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="4" fill="#8C5F44"/><rect x="5" y="5" width="${w-10}" height="${h-10}" fill="url(#gsky)"/><circle cx="${w*.7}" cy="${h*.3}" r="${h*.17}" fill="#FFE48F" opacity=".4"/><circle cx="${w*.7}" cy="${h*.3}" r="${h*.1}" fill="#FFE48F"/><path d="M5 ${h-18}Q${w*.3} ${h-32} ${w*.55} ${h-22}T${w-5} ${h-26}V${h-5}H5Z" fill="#AEDAA6"/><path d="M${w/2} 5V${h-5}M5 ${h/2}H${w-5}" stroke="#8C5F44" stroke-width="3"/></g>`;
+const DEFS=`<defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD6EE"/><stop offset="1" stop-color="#E6F6FB"/></linearGradient><linearGradient id="gwl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4E2"/><stop offset="1" stop-color="#FDE2C4"/></linearGradient><linearGradient id="gbm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF7CF" stop-opacity=".9"/><stop offset="1" stop-color="#FFF7CF" stop-opacity="0"/></linearGradient><linearGradient id="gflr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A877"/><stop offset="1" stop-color="#B98456"/></linearGradient><linearGradient id="gst" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EEF1"/><stop offset="1" stop-color="#BFCAD1"/></linearGradient><radialGradient id="gvg" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3B2A20" stop-opacity=".22"/></radialGradient><pattern id="gkt" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#E7F3EC"/><path d="M20 0V20H0" fill="none" stroke="#CFE4D8" stroke-width="1.5"/></pattern></defs>`;
+const SV=b=>`<svg class="bg" viewBox="-67 0 534 300" preserveAspectRatio="xMidYMax slice">${DEFS}${b}<rect x="-70" width="540" height="300" fill="url(#gvg)"/></svg>`;
+const WOODFL=(y,n=6)=>`<rect x="-70" y="${y}" width="540" height="${300-y}" fill="url(#gflr)"/>${Array.from({length:n},(_,i)=>`<path d="M-70 ${y+12+i*18}H470" stroke="#A9774F" stroke-width="1.5" opacity=".6"/>`).join('')}`;
+const WALLP=(n=14)=>`<rect x="-70" width="540" height="300" fill="url(#gwl)"/>${Array.from({length:n+5},(_,i)=>`<path d="M${i*30-60} 16V190" stroke="#F0D3AA" stroke-width="2"/>`).join('')}<rect x="-70" width="540" height="16" fill="#8C5F44"/>`;
+const BG={};
+
+/* Prolog: meja kasir pagi */
+BG.counter=()=>SV(`${WALLP()}${WIN(20,34,120,100)}<path class="beam" d="M30 40L190 300H80L20 140Z" fill="url(#gbm)" opacity=".7"/>
+<g transform="translate(168 40)"><circle cx="30" cy="30" r="28" fill="#fff" stroke="#8C5F44" stroke-width="5"/>${Array.from({length:12},(_,i)=>`<circle cx="${30+21*Math.sin(i*Math.PI/6)}" cy="${30-21*Math.cos(i*Math.PI/6)}" r="1.6" fill="#5C4033"/>`).join('')}<path d="M30 30L22 25M30 30V14" stroke="#3B2A20" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="30" r="2.6" fill="#C8372D"/></g>
+<g transform="translate(250 38)"><rect width="128" height="82" rx="4" fill="#3E5A47" stroke="#8C5F44" stroke-width="5"/><text x="64" y="26" font-size="10" fill="#FFF3C4" text-anchor="middle" font-weight="900" font-family="Arial">PROMO HARI INI</text><text x="64" y="46" font-size="9" fill="#fff" text-anchor="middle" font-family="Arial">Paitan Ramen</text><circle cx="64" cy="64" r="11" fill="#F2B544"/><text x="64" y="67" font-size="7" fill="#3E5A47" text-anchor="middle" font-weight="900" font-family="Arial">10.00</text></g>
+${LANT(40,0)}${LANT(360,0)}${WOODFL(196)}
+<g transform="translate(40 150)"><rect width="320" height="16" rx="4" fill="#8C5F44"/><rect y="16" width="320" height="50" fill="#A9774F"/><rect x="8" y="-36" width="52" height="36" rx="4" fill="#4A5560"/><rect x="12" y="-32" width="44" height="18" rx="2" fill="#7CF0A0"/><rect x="14" y="-10" width="40" height="6" rx="2" fill="#6A7580"/><rect x="250" y="-14" width="56" height="14" rx="3" fill="#C8372D"/><rect x="258" y="-22" width="40" height="9" rx="2" fill="#F7EBD7"/></g>`);
+/* 1A: ruang staf + papan jadwal */
+BG.board=()=>SV(`${WALLP()}
+<g transform="translate(70 34)"><rect width="260" height="140" rx="8" fill="#B57E54"/><rect x="8" y="8" width="244" height="124" rx="4" fill="#F7EBD7"/><text x="130" y="28" font-size="12" fill="#5C4033" text-anchor="middle" font-weight="900" font-family="Arial">TIME BLOCKING PAGI</text><path d="M16 38H244" stroke="#C5A58A" stroke-width="1.5"/>
+<rect x="18" y="48" width="66" height="34" rx="3" fill="#FFB3A8" transform="rotate(-3 51 65)"/><rect x="98" y="50" width="66" height="34" rx="3" fill="#B5DDB2" transform="rotate(2 131 67)"/><rect x="178" y="48" width="60" height="34" rx="3" fill="#FFE08A" transform="rotate(-2 208 65)"/><rect x="40" y="90" width="70" height="32" rx="3" fill="#BFE3F2" transform="rotate(2 75 106)"/>
+${[[51,50],[131,52],[208,50],[75,92]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.4" fill="#C8372D"/>`).join('')}</g>
+${LANT(40,0,'#F2B544')}${LANT(360,0)}<path class="beam" d="M360 20L200 300H330L400 120Z" fill="url(#gbm)" opacity=".5"/>${WOODFL(200,5)}
+<g transform="translate(300 160)"><rect x="6" y="32" width="36" height="30" rx="5" fill="#C98F62"/><path d="M14 32Q10 4 18 -6M24 32Q24 -4 26 -10M34 32Q40 6 34 -4" stroke="#7FB27F" stroke-width="4" fill="none"/><g fill="#9DD39A"><ellipse cx="14" cy="2" rx="8" ry="3" transform="rotate(-30 14 2)"/><ellipse cx="34" cy="0" rx="8" ry="3" transform="rotate(30 34 0)"/></g></g>`);
+/* 1B: dapur — denah / area station */
+BG.stations=()=>SV(`<rect x="-70" width="540" height="300" fill="url(#gkt)"/><rect x="-70" width="540" height="14" fill="#8C5F44"/>
+${WIN(150,26,100,66)}<path class="beam" d="M160 92L230 300H130L150 92Z" fill="#FFF8D6" opacity=".4"/>
+<g transform="translate(24 60)"><rect width="104" height="6" rx="2" fill="#8C5F44"/><path d="M8 0Q8 -14 22 -14Q36 -14 36 0Z" fill="#fff" stroke="#C8372D" stroke-width="2"/><path d="M40 0Q40 -12 52 -12Q64 -12 64 0Z" fill="#fff" stroke="#6B8E6E" stroke-width="2"/><path d="M70 0Q70 -14 84 -14Q98 -14 98 0Z" fill="#fff" stroke="#C8372D" stroke-width="2"/><rect y="40" width="104" height="6" rx="2" fill="#8C5F44"/><rect x="10" y="22" width="18" height="18" rx="3" fill="#F2B544"/><rect x="34" y="18" width="14" height="22" rx="3" fill="#C8372D"/><rect x="54" y="24" width="30" height="16" rx="3" fill="#9FC79F"/></g>
+${NOREN(290,14,90,60)}
+<rect x="-70" y="206" width="540" height="10" fill="url(#gst)"/><rect x="-70" y="216" width="540" height="84" fill="#C7D2D9"/>${Array.from({length:7},(_,i)=>`<rect x="${-72+i*80}" y="226" width="70" height="66" rx="5" fill="#D6DFE5" stroke="#B5C2CA" stroke-width="2"/><rect x="${-47+i*80}" y="232" width="20" height="4" rx="2" fill="#9AA7AF"/>`).join('')}
+<g transform="translate(30 156)"><path d="M0 50H80L74 6H6Z" fill="#9AA3AD"/><rect x="-4" y="2" width="88" height="8" rx="3" fill="#7E8892"/><path class="stm" d="M20 -2q-6-10 0-18"/><path class="stm" d="M40 -2q-6-10 0-18"/><path class="stm" d="M60 -2q-6-10 0-18"/></g>`);
+
+/* 2: ruang makan sebelum buka (kursi di atas meja, noren belum dipasang) */
+BG.dining=()=>SV(`${WALLP(20)}${WIN(14,34,110,100)}<path class="beam" d="M20 40L180 300H70L14 140Z" fill="url(#gbm)" opacity=".65"/>
+<g transform="translate(150 34)"><rect x="-6" y="-2" width="136" height="8" rx="3" fill="#8C5F44"/><rect x="0" y="6" width="124" height="150" fill="#FFF8EC"/><path d="M62 6V156M0 80H124" stroke="#8C5F44" stroke-width="2"/><rect y="124" width="124" height="32" fill="#F2DEC2"/></g>
+<g transform="translate(300 40)"><rect width="84" height="64" rx="4" fill="#3E5A47" stroke="#8C5F44" stroke-width="4"/><text x="42" y="20" font-size="8" fill="#FFF3C4" text-anchor="middle" font-weight="900" font-family="Arial">MENU</text><text x="42" y="34" font-size="5.4" fill="#fff" text-anchor="middle" font-family="Arial">Paitan Ramen</text><circle cx="42" cy="48" r="8" fill="#F2B544"/></g>
+${LANT(130,0)}${LANT(290,0)}${WOODFL(208,5)}
+<g transform="translate(300 150)"><rect x="0" y="40" width="90" height="10" rx="3" fill="#8C5F44"/><rect x="8" y="50" width="6" height="40" fill="#6E4732"/><rect x="76" y="50" width="6" height="40" fill="#6E4732"/><path d="M10 40V14H30V40M60 40V14H80V40" stroke="#6E4732" stroke-width="4" fill="none"/><rect x="8" y="12" width="26" height="4" fill="#8C5F44"/><rect x="56" y="12" width="26" height="4" fill="#8C5F44"/></g>`);
+/* masalah dapur: chiller berkedip merah, tumpahan */
+BG.trouble=()=>SV(`<rect x="-70" width="540" height="300" fill="url(#gkt)"/><rect x="-70" width="540" height="14" fill="#8C5F44"/>
+<g transform="translate(30 30)"><rect width="110" height="6" rx="2" fill="#8C5F44"/><rect x="8" y="-22" width="22" height="22" rx="3" fill="#F2B544"/><rect x="36" y="-28" width="16" height="28" rx="3" fill="#C8372D"/><rect x="58" y="-18" width="34" height="18" rx="3" fill="#9FC79F"/></g>
+<g transform="translate(250 50)"><rect width="130" height="170" rx="10" fill="#DCEBF0" stroke="#9FB8C2" stroke-width="4"/><path d="M0 70H130" stroke="#9FB8C2" stroke-width="3"/><rect x="108" y="22" width="5" height="28" rx="2" fill="#8FA7B1"/><rect x="108" y="86" width="5" height="44" rx="2" fill="#8FA7B1"/><rect x="14" y="12" width="52" height="26" rx="4" fill="#22343C"/><text x="40" y="31" font-size="14" fill="#FF7A6E" text-anchor="middle" font-family="monospace" font-weight="900" class="blink">9°C</text><circle cx="90" cy="25" r="7" fill="#E5493A" class="blink"/></g>
+<rect x="-70" y="206" width="540" height="10" fill="url(#gst)"/><rect x="-70" y="216" width="540" height="84" fill="#C7D2D9"/>${Array.from({length:7},(_,i)=>`<rect x="${-72+i*80}" y="226" width="70" height="66" rx="5" fill="#D6DFE5" stroke="#B5C2CA" stroke-width="2"/>`).join('')}
+<path d="M60 262Q70 248 100 252Q130 244 150 258Q172 262 160 276Q140 288 104 282Q70 288 60 262Z" fill="#B23A22" opacity=".85"/><ellipse cx="100" cy="258" rx="18" ry="5" fill="#D8573B" opacity=".6"/>`);
+/* meja racik: close-up kompor + meja kerja (Cooking Mama) */
+BG.cook=()=>SV(`<rect x="-70" width="540" height="300" fill="#F3E0C2"/>${Array.from({length:27},(_,i)=>`<path d="M${i*20-70} 0V190" stroke="#E8CFA6" stroke-width="1.5"/>`).join('')}<rect x="-70" width="540" height="14" fill="#8C5F44"/>
+<g transform="translate(24 24)"><rect width="150" height="6" rx="2" fill="#8C5F44"/>${[0,1,2,3].map(i=>`<path d="M${10+i*34} 0Q${10+i*34} -22 ${26+i*34} -22Q${42+i*34} -22 ${42+i*34} 0Z" fill="#fff" stroke="${['#C8372D','#6B8E6E','#F2B544','#C8372D'][i]}" stroke-width="2.5"/>`).join('')}</g>
+<g transform="translate(250 22)">${['M0 0V28','M26 0V36','M52 0V24','M78 0V32'].map((d,i)=>`<path d="${d}" stroke="#8A8F98" stroke-width="2.5"/><circle cx="${i*26}" cy="${[32,40,28,36][i]}" r="${[7,6,8,6][i]}" fill="#A8B0B8"/>`).join('')}<path d="M-8 0H90" stroke="#5C4033" stroke-width="3"/></g>
+<rect x="-70" y="196" width="540" height="12" fill="url(#gst)"/><rect x="-70" y="208" width="540" height="92" fill="#B9C6CE"/><path d="M-70 252H470" stroke="#A4B2BB" stroke-width="2"/>
+<g transform="translate(300 140)"><rect width="84" height="56" rx="6" fill="#5C6670"/><path d="M8 0Q8 -22 42 -22Q76 -22 76 0Z" fill="#7E8892"/></g>`);
+/* epilog: ruang makan saat buka (noren terpasang, tamu duduk) */
+BG.open=()=>SV(`${WALLP(20)}${WIN(14,40,100,90)}<path class="beam" d="M20 46L170 300H70L14 130Z" fill="url(#gbm)" opacity=".6"/>
+${NOREN(160,16,120,86)}${LANT(130,0)}${LANT(300,0)}${LANT(60,0,'#F2B544')}${LANT(350,0,'#F2B544')}${WOODFL(208,5)}
+<g transform="translate(14 150)"><rect x="0" y="30" width="110" height="10" rx="3" fill="#8C5F44"/><rect x="10" y="40" width="7" height="50" fill="#6E4732"/><rect x="92" y="40" width="7" height="50" fill="#6E4732"/></g>
+<g transform="translate(310 160)"><rect x="6" y="28" width="38" height="30" rx="5" fill="#C98F62"/><path d="M14 28Q10 0 18 -10M26 28Q26 -8 28 -14M38 28Q44 2 38 -8" stroke="#7FB27F" stroke-width="4" fill="none"/></g>`);
+
+return { backgrounds: BG, figure: (id, avatar, expression, tag, vb) => charSVG(LOOK[id === 'L' ? (avatar === 'f' ? 'Lf' : 'Lm') : id],{ex:expression, tag, vb}), face: (id, avatar, expression) => faceSVG(expression,LOOK[id === 'L' ? (avatar === 'f' ? 'Lf' : 'Lm') : id]) };
+})();
+const drawings = {
+  box: '<path d="m6 14 18-8 18 8v22l-18 7-18-7z" fill="#e6b27a"/><path d="m6 14 18 8 18-8M24 22v21m-9-33 18 7v8"/>',
+  egg: '<path d="M24 5c8 0 16 16 16 24a16 16 0 0 1-32 0c0-8 8-24 16-24Z" fill="#fff5d7"/><circle cx="24" cy="27" r="8" fill="#f3a942"/>',
+  note: '<rect x="9" y="7" width="30" height="35" rx="5" fill="#fff6da"/><path d="M16 17h16m-16 7h16m-16 7h10"/><path d="m27 35 4 4 8-10" stroke="#3d785b"/>',
+  dry: '<path d="M6 8v34M42 8v34M6 21h36M6 38h36" stroke-width="4"/><rect x="11" y="10" width="12" height="10" rx="2" fill="#cf8456"/><rect x="24" y="24" width="13" height="13" rx="2" fill="#e5b96f"/>',
+  chill: '<rect x="10" y="4" width="28" height="41" rx="5" fill="#b9ded5"/><path d="M10 20h28M16 11v4m0 11v7"/>',
+  frozen: '<rect x="5" y="8" width="38" height="33" rx="6" fill="#c6e3fb"/><path d="M5 16h38m-19 4v16m-7-12 14 8m0-8-14 8"/>',
+  hold: '<path d="M7 14h34v25H7z" fill="#f4bc69"/><path d="M5 14 9 7h30l4 7m-19 5v8m0 5h.01"/>',
+  clock: '<circle cx="24" cy="24" r="17" fill="#ffebbc"/><path d="M24 13v12l8 4"/>',
+  calc: '<rect x="9" y="5" width="30" height="38" rx="5" fill="#b9d2b9"/><rect x="15" y="11" width="18" height="8" rx="2" fill="#fff6da"/><path d="M16 26h2m11 0h2m-15 8h2m11 0h2" stroke-width="3"/>',
+  camera: '<path d="M6 14h10l3-5h10l3 5h10v24H6z" fill="#a4bcbe"/><circle cx="24" cy="26" r="8" fill="#fff3d8"/>',
+  tools: '<path d="M28 9c4-4 10-4 13-1l-8 7 2 4 6-3c0 8-7 13-14 11L14 40a5 5 0 0 1-7-7l13-13c-2-5 1-9 8-11Z" fill="#bdd6d2"/>',
+  bowl: '<path d="M5 22q3 17 19 18t19-18" fill="#c95843"/><ellipse cx="24" cy="22" rx="19" ry="8" fill="#edba6b"/><path d="m16 20 5 2m7-4 7 3m-14 4 7 1M19 10l1-5m8 5 1-5"/>'
+};
+function icon(key) {
+  return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#f6e8d2"/><g fill="none" stroke="#54392c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${drawings[key] || drawings.box}</g></svg>`;
+}
+const cast = {haris:['Pak Haris','K'],raka:['Raka','R'],budi:['Budi','B'],sari:['Sari','S'],leader:['Leader','L']};
+function actor(id, x, y, scale, avatar, expression = 'smile') {
+  const [name, key] = cast[id];
+  const tag = id === 'leader' ? (profile.call || name) : name.replace('Pak ', '');
+  const svg = ramenArt.figure(key,avatar,expression,tag).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+  return `<g transform="translate(${x} ${y}) scale(${scale})"><g class="actor-body" data-character="${key}">${svg}</g></g>`;
+}
+const angles = {
+  dining:['Sudut lebar · ruang makan','dining','sari','bowl'], dock:['POV Leader · meja penerimaan','dock','raka','note'],
+  racks:['Sudut rendah · lorong rak','racks','budi','chill'], fefo:['Dari atas · rak FEFO','top','budi','clock'],
+  desk:['Dari atas · meja stok','top','raka','calc'], audit:['Lewat bahu · ruang audit','racks','haris','note'],
+  camera:['Close-up · meja penyajian','kitchen','sari','camera'], care:['Sudut samping · area alat','racks','budi','tools'],
+  finish:['Sudut lebar · jam makan siang','dining','haris','bowl']
+};
+function bowl(fixed = false, arranged = fixed) {
+  return `<g stroke="#62372c" stroke-width="3"><ellipse cy="35" rx="94" ry="16" fill="#744536" opacity=".25" stroke="none"/><path d="M-88 0Q-72 50 0 48T88 0" fill="#be4c3e"/><ellipse rx="89" ry="31" fill="#fff7e7"/><ellipse rx="72" ry="24" fill="#efb665"/><path d="M-40-4q20 16 50 0m-36 9q20 11 47 0m-25-14q17-8 35-2" fill="none" stroke="#f9db89" stroke-width="5"/><g transform="translate(${arranged?'42 -6':'-11 13'})"><ellipse rx="20" ry="13" fill="#fff0c9"/><ellipse rx="9" ry="7" fill="#efa63c" stroke="none"/></g><path d="${arranged?'M-54-8l21-7 12 12-24 8z':'M28 7l24 3-4 11-22 1z'}" fill="#587747" stroke="none"/>${fixed?'':'<path d="m-67 13 8 1m108 10 8-2m-37 7 8-1" stroke="#a74736" stroke-width="5"/>'}<path class="steam" d="M-22-31q-14-12 0-22t0-22m34 40q14-12 0-22t0-22" stroke="#fff6df" stroke-width="4" fill="none"/></g>`;
+}
+function backdrop(kind) {
+  if (kind === 'dining') return `<rect width="580" height="408" fill="#eec59a"/><path d="M0 0h580v65H0z" fill="#674137"/><path d="M0 242h580v166H0z" fill="url(#wood)"/><rect x="16" y="75" width="220" height="148" rx="6" fill="#fff0c7" stroke="#955c46" stroke-width="8"/><path d="M90 76v147m72-147v147M16 121h220m-220 53h220" stroke="#c89166" stroke-width="5"/><path d="M268 71h294v112H268z" fill="#b94e3f"/><path d="M365 73v109m98-109v109" stroke="#e17f67" stroke-width="3"/><path d="M0 275h580m0 49H0m0 53h580" stroke="#ab7359" stroke-width="4"/><ellipse cx="112" cy="288" rx="103" ry="21" fill="#885541"/><path d="M45 291v55m132-55v55" stroke="#794737" stroke-width="9"/>`;
+  if (kind === 'dock') return `<rect width="580" height="408" fill="#e5b890"/><rect x="24" y="50" width="233" height="209" fill="#f9dcaa" stroke="#98694f" stroke-width="8"/><path d="M25 89h230m-230 35h230m-230 35h230m-230 35h230m-230 35h230" stroke="#c89972" stroke-width="4"/><path d="M0 262h580v146H0z" fill="url(#wood)"/><path d="M336 83h210v150H336z" fill="#eec598" stroke="#b58262" stroke-width="5"/><path d="M367 120h149m-149 34h149m-149 34h122" stroke="#af7456" stroke-width="5"/>`;
+  if (kind === 'racks') return `<rect width="580" height="408" fill="#ead3ad"/><path d="M0 284 210 190h145l225 94v124H0z" fill="url(#wood)"/><path d="M17 55h177v220H17z" fill="#9e684e"/><path d="M22 116h165m-165 66h165m-165 67h165" stroke="#e5ad7d" stroke-width="11"/><path d="M38 70h58v42H38zm65 62h69v45h-69zm-71 66h76v46H32z" fill="#f3c47d" stroke="#7b503e" stroke-width="3"/><rect x="389" y="62" width="166" height="218" rx="11" fill="#b8d8d3" stroke="#637b75" stroke-width="6"/><path d="M390 139h165m-138-47v27m0 43v43" stroke="#637b75" stroke-width="7"/><rect x="469" y="84" width="59" height="26" rx="5" fill="#355653"/><text x="498" y="102" text-anchor="middle" fill="#e1ffd9" font-size="15" font-weight="bold">3 °C</text>`;
+  if (kind === 'top') return `<rect width="580" height="408" fill="url(#wood)"/><path d="M0 45h580M0 105h580M0 166h580M0 225h580M0 285h580M0 354h580" stroke="#a1694c" stroke-opacity=".55" stroke-width="4"/><rect x="53" y="74" width="346" height="241" rx="24" fill="#754835" opacity=".16" transform="rotate(-7 225 190)"/><rect x="43" y="61" width="340" height="238" rx="24" fill="#efd9a9" stroke="#a77051" stroke-width="5" transform="rotate(-7 225 190)"/>`;
+  return `<rect width="580" height="408" fill="#ead2aa"/><path d="M0 45h580m0 55H0m0 58h580m0 57H0M52 0v215m96-215v215m96-215v215m96-215v215m96-215v215m96-215v215" stroke="#d5af8b" stroke-width="3"/><path d="M0 217h580v191H0z" fill="url(#wood)"/><path d="M0 235h580M0 286h580m0 53H0" stroke="#ad7457" stroke-width="4"/>`;
+}
+function drawScene(key, visual, avatar, fixed = false) {
+  const [label, kind, person, defaultProp] = angles[key];
+  const top = kind === 'top';
+  const close = kind === 'kitchen';
+  const side = kind === 'racks';
+  const opening = key === 'dining';
+  const wide = kind === 'dining';
+  const background = {dining:'open',dock:'counter',top:'board',kitchen:'cook',racks:'stations'}[kind];
+  $('#scenery').innerHTML = ramenArt.backgrounds[background]();
+  $('#angle').textContent = label;
+  if (key === 'finish') {
+    const team = ['budi','haris','raka','sari'].map((id,index) => {
+      const x = 10 + index * 143;
+      return `<svg class="team-member" data-member="${id}" x="${x}" y="0" width="130" height="235" viewBox="0 -10 200 330" overflow="hidden">${actor(id,0,0,1,avatar,'happy')}</svg>`;
+    }).join('');
+    $('#camera').innerHTML = `<svg viewBox="0 0 580 235" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${team}</svg>`;
+    return;
+  }
+  const figure = opening ? actor('leader',161,1,1.29,avatar,'happy') : actor(person,top?343:side?249:close?323:wide?340:285,close?16:40,wide?.95:1.06,avatar,wide?'happy':'smile');
+  const warehouse = side ? `<svg x="40" y="42" width="500" height="300" viewBox="0 0 580 408" opacity=".91">${backdrop(kind)}</svg>` : '';
+  $('#camera').innerHTML = `<svg viewBox="0 0 580 408" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${warehouse}${figure}
+    ${close?`<g transform="translate(213 240) scale(1.2)"><g class="prop">${bowl(fixed)}</g></g><path d="M113 196v-19h22m157 0h22v19m0 95v18h-22m-157 0h-22v-18" fill="none" stroke="#fff7d6" stroke-width="4"/>`:wide?'':`<g transform="translate(${top?76:side?60:56} ${top?96:side?130:150}) scale(${top?3.55:side?2.65:3.2})"><g class="prop" fill="none" stroke="#664532" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="46" height="46" rx="12" fill="#fff3db"/><g transform="translate(3 3) scale(.88)">${drawings[visual||defaultProp]}</g></g></g>`}</svg>`;
+}
+function portrait(avatar) {
+  return ramenArt.figure('L',avatar,'happy','', '28 15 144 150');
+}
+const activities = [
+  {chapter:1, minute:615, angle:'dock', type:'sort', group:0, title:'Periksa kiriman',
+   prompt:'Bandingkan PO, surat jalan, dan fisik. Ketuk barang lalu ketuk statusnya, atau seret langsung.',
+   context:'Jumlah ditulis sebagai PO / surat jalan / fisik. BTB adalah Bukti Terima Barang.',
+   coach:'Truknya sudah tiba. Aku siapkan tiga barang untuk dicek.', hint:'Kemasan bocor perlu dipisahkan meski jumlahnya cocok.',
+   zones:[['full','BTB penuh','note'],['partial','BTB parsial','note'],['hold','Karantina','hold']],
+   items:[['tare','Tare konsentrat','box','10 / 10 / 10 · segel utuh','full','Jumlah dan kondisi sesuai. Terbitkan BTB penuh.'],['pack','Box takeaway','box','20 / 20 / 18 · bersih','partial','Catat selisih 2 dan buat BTB untuk 18 yang diterima.'],['eggs','Telur ajitama','egg','12 / 12 / 12 · segel bocor','hold','Pisahkan dari stok layak dan catat penyimpangannya.']]},
+  {chapter:1, minute:620, angle:'dock', type:'sequence', group:0, title:'Tindak lanjuti selisih',
+   prompt:'Dua box belum tiba dan segel telur bocor. Ketuk kartu untuk menyusun urutan tindak lanjut.',
+   coach:'BTB sudah dicek. Tim perlu tahu siapa yang menindaklanjuti selisih ini.', hint:'Pilih langkah yang punya bukti dan penanggung jawab sampai kasus ditutup.',
+   cards:[['pantau','Pantau kiriman susulan dan tutup temuan','clock'],['catat','Catat selisih dan karantina di logbook','note'],['hubungi','Hubungi pemasok dengan bukti','box']], order:['catat','hubungi','pantau'],
+   success:'Logbook memuat bukti, PIC, dan tindak lanjut hingga selesai.'},
+  {chapter:2, minute:630, angle:'racks', type:'sort', group:1, title:'Tempatkan bahan di zona yang tepat',
+   prompt:'Ketuk bahan lalu pilih zona, atau seret langsung ke tujuannya.',
+   coach:'Lihat kondisi dan label penyimpanannya sebelum meletakkan barang.', hint:'Bahan dingin siap pakai disimpan tertutup dan terpisah dari bahan mentah.',
+   zones:[['dry','Rak kering','dry','Bersih, kering, berventilasi'],['chill','Chiller','chill','0–4 °C'],['frozen','Freezer','frozen','≤ −18 °C'],['hold','Karantina','hold','Pisahkan dan beri label']],
+   items:[['spice','Bumbu kering','box','Tersegel','dry','Bumbu tersegel masuk rak kering dan berventilasi.'],['boxes','Box takeaway','box','Bersih dan kering','dry','Simpan kemasan bersih di zona kering, jauh dari lantai lembap.'],['eggs','Telur ajitama','egg','Lolos cek · label 0–4 °C','chill','Simpan tertutup di chiller dan pisahkan dari bahan mentah.'],['veg','Sayuran segar','box','Label 0–4 °C','chill','Simpan sayuran berlabel dingin di chiller.'],['noodle','Mi porsi beku','frozen','Label ≤ −18 °C','frozen','Pertahankan penyimpanan beku sesuai label.'],['bag','Tare bocor','hold','Segel rusak','hold','Bahan bocor harus dipisahkan dan dicatat.']]},
+  {chapter:3, minute:645, angle:'fefo', type:'sort', group:1, title:'Susun rak dengan FEFO',
+   prompt:'Susun tiga batch yang masih layak sesuai prioritas pemakaian.', context:'FEFO berarti bahan dengan tanggal kedaluwarsa terdekat dipakai lebih dahulu.',
+   coach:'Ketiga batch ini sama. Perhatikan tanggalnya.', hint:'Bandingkan sisa hari sebelum kedaluwarsa.',
+   zones:[['one','Prioritas 1','clock'],['two','Prioritas 2','clock'],['three','Prioritas 3','clock']],
+   items:[['blue','Batch A','egg','Kedaluwarsa 12 hari lagi','two','Batch A dipakai setelah batch 2 hari.'],['yellow','Batch B','egg','Kedaluwarsa 25 hari lagi','three','Batch B punya masa simpan terpanjang.'],['green','Batch C','egg','Kedaluwarsa 2 hari lagi','one','Pakai Batch C lebih dahulu selama masih layak.']]},
+  {chapter:3, minute:651, angle:'desk', type:'sort', group:1, title:'Baca perputaran stok',
+   prompt:'Cocokkan kondisi tiap bahan dengan tindakan yang sesuai.',
+   coach:'Aku sudah rangkum umur simpan, laju keluar, dan kondisi fisiknya.', hint:'Stok lambat yang layak masih bisa diprioritaskan. Kemasan abnormal perlu dipisahkan.',
+   zones:[['normal','Pantau rutin sesuai FEFO','clock'],['slow','Prioritaskan pemakaian dan evaluasi pesanan','note'],['hold','Pisahkan dan eskalasi','hold']],
+   items:[['a','Mi kering','box','Keluar 20/hari · sisa 40 hari','normal','Perputaran normal. Pantau dan tetap gunakan FEFO.'],['b','Nori','box','Keluar 1/minggu · sisa 12 hari · masih layak','slow','Prioritaskan pemakaian dan tinjau pesanan berikutnya.'],['c','Chashu dingin','hold','Sisa 3 hari · kemasan menggembung','hold','Pisahkan dan laporkan penyimpangannya.']]},
+  {chapter:3, minute:657, angle:'racks', type:'hunt', group:1, title:'Cari bahan baku di gudang',
+   prompt:'Ketuk benda yang cocok dengan daftar. Buka pintu chiller untuk mencari bahan dingin.',
+   coach:'Dapur minta ajitama, nori, salmon, dan sayuran. Periksa rak dan chiller.',
+   targets:['ajitama','nori','salmon','greens'], zones:[['Rak kering',['jar','rice','nori','bottle','carton','sack','noodle','tin','tea','basket','oil','flour','beans','spice','tray']],['Chiller',['milk','ajitama','beans','lemon','tofu','salmon','tray','jug','carrot','bottle','greens','mushroom','jar','radish','basket']]],
+   success:'Ajitama, nori, salmon, dan sayuran sudah ditemukan sesuai daftar dapur.'},
+  {chapter:3, minute:662, angle:'racks', type:'hunt', group:1, title:'Cari perlengkapan takeaway',
+   prompt:'Pesanan bawa pulang masuk. Temukan perlengkapan yang diminta di rak kemasan.',
+   coach:'Siapkan kotak ramen, sumpit, cup saus, dan kantong kertas untuk tim depan.',
+   targets:['takebox','sticks','saucecup','paperbag'], zones:[['Rak kemasan',['cup','carton','saucecup','basket','napkin','sticks','tape','takebox','pouch','roll','label','tray','paperbag','bottle','tin']]],
+   success:'Perlengkapan lengkap. Tim depan bisa menyiapkan pesanan bawa pulang.'},
+  {chapter:4, minute:665, angle:'audit', type:'ledger', group:0, title:'Telusuri selisih topping',
+   prompt:'Periksa tiga bukti. Lalu tandai bukti yang menunjukkan transaksi belum masuk log.',
+   coach:'Libatkan PIC agar temuan ini bisa ditelusuri bersama.', hint:'Cari bukti barang keluar yang belum dicatat di log.',
+   evidence:[['Periksa rak bersama PIC','box','Stok fisik tidak sesuai dengan catatan.'],['Periksa BTB','note','Penerimaan sudah masuk log.'],['Buka bon dapur','note','Pengeluaran topping belum masuk log.']],
+   success:'Bon dapur menunjukkan pengeluaran belum dicatat. Tindak lanjuti bersama PIC.'},
+  {chapter:4, minute:672, angle:'camera', type:'photo', group:2, title:'Dokumentasikan standar ramen',
+   prompt:'Ambil foto awal, bersihkan pinggir mangkuk dan tata topping, lalu ambil dan verifikasi foto akhir.',
+   coach:'Pinggir mangkuk bernoda dan topping belum tertata. Aku pegang kamera simulasi.', hint:'Dokumentasikan kondisi awal sebelum menyentuh mangkuk.',
+   photoSteps:[['Foto Before','camera','Bukti awal tersimpan. Sekarang rapikan sesuai SOP.'],['Foto After','camera','Bukti akhir tersimpan. Bandingkan dengan foto awal.'],['Verifikasi kelulusan standar','note','Bukti Before–After lengkap. Pastikan kualitas menu dan kebersihan sesuai SOP sebelum disajikan.']]},
+  {chapter:4, minute:680, angle:'care', type:'sort', group:2, title:'Jadwalkan perawatan alat',
+   prompt:'Pisahkan tugas pencegahan terjadwal dan perbaikan atas masalah yang sudah terjadi.',
+   coach:'Alat yang bermasalah perlu ditindaklanjuti. Perawatan berkala juga tetap berjalan.', hint:'Cari pembeda pada waktunya. Jadwal rutin adalah pencegahan dan gejala sekarang perlu ditangani.',
+   zones:[['prevent','Preventive','clock','Pencegahan terjadwal'],['correct','Corrective','tools','Gangguan atau kerusakan']],
+   items:[['filter','Ganti filter dan bersihkan koil','tools','Jadwal rutin bulanan','prevent','Jadwal rutin membantu mencegah gangguan.'],['seal','Perbaiki seal chiller','chill','Bocor dan suhu naik','correct','Tangani penyimpangan dan amankan stok terdampak sesuai SOP.'],['sensor','Cek log dan kalibrasi','note','Pemeriksaan berkala','prevent','Inspeksi berkala membantu menemukan penyimpangan lebih awal.'],['hinge','Perbaiki engsel gudang','tools','Macet saat dipakai','correct','Gangguan yang sudah muncul memerlukan perbaikan.']]},
+  {chapter:4, minute:685, angle:'care', type:'sequence', group:2, title:'Tutup checklist inspeksi',
+   prompt:'Inspeksi berkala selesai. Susun langkah penutupan dari pencatatan sampai pemantauan.',
+   coach:'Rekap inspeksi membantu shift berikutnya tahu apa yang perlu dipantau.', hint:'Dokumentasi perlu mencakup hasil, PIC, dan tindak lanjut bila ada temuan.',
+   cards:[['pic','Tetapkan PIC dan tindak lanjut','tools'],['pantau','Pantau sampai temuan ditutup','clock'],['catat','Tandai selesai dan catat hasil','note']], order:['catat','pic','pantau'],
+   success:'Checklist tercatat dan tindakan lanjutan punya penanggung jawab.'}
+];
+$('#logo').src = LOGO;
+$('#copyright').textContent = `© Education and Training Department ${new Date().getFullYear()}`;
+
+const particles = new Set(['bin','binti','van','von','der','den','de','da','di']);
+function smartName(raw) {
+  return raw.normalize('NFC').replace(/[^\p{L}\p{M}\s.'’\-]/gu,'').replace(/\s+/g,' ').trim()
+    .replace(/([.\-'’]){2,}/g,'$1').replace(/^[.\-'’]+|[\-'’]+$/g,'')
+    .split(' ').filter(word => /\p{L}/u.test(word)).map((word, index) => {
+      if (index && particles.has(word.toLowerCase())) return word.toLowerCase();
+      if (/\p{Ll}/u.test(word) && /\p{Lu}/u.test(word) && /^\p{Lu}/u.test(word)) return word;
+      return word.toLowerCase().replace(/(^|[.\-'’])(\p{L})/gu, (_, prefix, letter) => prefix + letter.toUpperCase());
+    }).join(' ');
+}
+function callName(full) {
+  const prefixes = /^(m|md|mhd|moh|muh|mohd|muhammad|muhamad|mohammad|mohamad|mochammad|mokhammad)\.?$/i;
+  const parts = full.split(' ');
+  return parts.find(word => !prefixes.test(word) && !particles.has(word.toLowerCase()) && word.replace(/[^\p{L}]/gu,'').length >= 2) || parts[0];
+}
+function readMorning() {
+  try {
+    const data = JSON.parse(localStorage.getItem(storageKey));
+    if (data?.source === 'ramen-pagi' && typeof data.name === 'string' && Number.isFinite(data.sop) && Number.isFinite(data.morale)) return data;
+  } catch { /* Embedded or offline browser storage may be unavailable. */ }
+  return null;
+}
+
+let audio, musicGain, musicTimer, beat = 0, bgmOn = false;
+function enableAudio() {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return false;
+  try {
+    if (!audio) {
+      audio = new Audio();
+      musicGain = audio.createGain();
+      musicGain.gain.value = 0;
+      musicGain.connect(audio.destination);
+    }
+    if (audio.state !== 'running') audio.resume().catch(() => {});
+    return true;
+  } catch { return false; }
+}
+function tone(freq, length, volume, delay = 0, bus = audio.destination, shape = 'sine') {
+  const start = audio.currentTime + delay;
+  const osc = audio.createOscillator();
+  const gain = audio.createGain();
+  osc.type = shape;
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(.0001, start);
+  gain.gain.exponentialRampToValueAtTime(volume, start + .015);
+  gain.gain.exponentialRampToValueAtTime(.0001, start + length);
+  osc.connect(gain).connect(bus);
+  osc.start(start);
+  osc.stop(start + length + .025);
+}
+function musicNote() {
+  if (!bgmOn || document.hidden || audio.state !== 'running') return;
+  const melody = [0,null,2,3,4,null,2,1,0,null,2,4,3,2,1,null,2,null,4,5,4,3,2,null,1,null,2,1,0,null,null,1];
+  const scale = [0,2,5,7,9];
+  const note = melody[beat % melody.length];
+  if (note !== null) {
+    const freq = 293.66 * 2 ** ((scale[note % 5] + Math.floor(note / 5) * 12) / 12);
+    tone(freq,.65,.065,0,musicGain,'triangle');
+    tone(freq*2,.28,.019,0,musicGain);
+  }
+  if (beat % 8 === 0) tone(beat % 16 === 0 ? 146.83 : 196,1.25,.045,0,musicGain);
+  beat++;
+}
+function setBgm(on) {
+  bgmOn = on;
+  $('#bgm').setAttribute('aria-pressed', String(bgmOn));
+  $('#bgm span').textContent = bgmOn ? 'BGM ON' : 'BGM OFF';
+  clearInterval(musicTimer);
+  musicGain.gain.setTargetAtTime(bgmOn ? 1 : 0, audio.currentTime, .055);
+  if (bgmOn) {
+    musicNote();
+    musicTimer = setInterval(musicNote, 330);
+  }
+}
+$('#bgm').addEventListener('click', () => {
+  if (enableAudio()) setBgm(!bgmOn);
+});
+function stopBackgroundAudio() {
+  if (bgmOn) setBgm(false);
+  if (audio) audio.suspend().catch(() => {});
+}
+function restoreEffects() {
+  if (audio && !document.hidden && document.hasFocus()) audio.resume().catch(() => {});
+}
+window.addEventListener('blur', stopBackgroundAudio);
+window.addEventListener('pagehide', stopBackgroundAudio);
+window.addEventListener('focus', restoreEffects);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopBackgroundAudio();
+  else restoreEffects();
+});
+function sfx(kind) {
+  if (audio?.state !== 'running' || document.hidden || !document.hasFocus()) return;
+  if (kind === 'bad') tone(215,.23,.052,0,audio.destination,'triangle');
+  else if (kind === 'flash') { tone(137,.075,.07); tone(1630,.08,.024,.035); }
+  else if (kind === 'good') { tone(784,.20,.046); tone(1175,.29,.037,.075); }
+  else tone(510,.12,.032,0,audio.destination,'triangle');
+}
+
+const chapterNames = ['','Penerimaan','Zona gudang','Arus stok','Audit & SOP'];
+const categoryNames = ['PO, BTB & rekonsiliasi','Lokasi, FEFO & pencarian stok','SOP, dokumentasi & perawatan'];
+let profile = {name:'', call:'', av:'m'};
+let morning = readMorning();
+let run, step, solved, hintTimer, reactionTimer;
+let selected = '';
+const panel = $('#panel');
+const stage = $('#stage');
+const viewport = $('#viewport');
+const current = () => activities[run.index];
+const option = (label, symbol, attr = '', cls = 'choice', details = '') => `<button type="button" class="${cls}" ${attr}>${icon(symbol)}<span>${label}${details ? `<small>${details}</small>` : ''}</span></button>`;
+const timeLabel = minutes => `${String(Math.floor(minutes / 60)).padStart(2,'0')}.${String(minutes % 60).padStart(2,'0')}`;
+
+function focusHeading() {
+  viewport.scrollTop = 0;
+  panel.querySelector('h1, h2')?.focus({preventScroll:true});
+}
+function sceneState(screen, angle, speech, visual) {
+  clearTimeout(hintTimer);
+  clearTimeout(reactionTimer);
+  stage.removeAttribute('data-reaction');
+  $$('.effect,.petal,.flash',stage).forEach(element => element.remove());
+  $('#screen').dataset.screen = screen;
+  $('#top').hidden = screen === 'intro';
+  drawScene(angle, visual, profile.av);
+  setCoach(cast[angles[angle][2]][0], speech);
+}
+function setCoach(character, text, hint = false) {
+  const coach = $('#coach');
+  coach.classList.toggle('hint', hint);
+  coach.innerHTML = `<strong>${escapeHtml(character)}</strong>${escapeHtml(text)}`;
+}
+function intro(first = false) {
+  if (first && morning) {
+    const name = smartName(morning.name.slice(0,60));
+    profile = {name, call:callName(name), av:morning.av === 'f' ? 'f' : 'm'};
+  }
+  $('#hud').hidden = true;
+  sceneState('intro','dining','Tamu pertama sudah menikmati ramen. Pak Haris menunggu kita di pintu gudang.');
+  panel.innerHTML = `<img class="cover-logo" src="${LOGO}" alt="Washoku Sato"><h1 tabindex="-1">Gudang <span>Siaga</span></h1><p class="eyebrow">Misi 02 · 10.05 WIB</p>
+    <p class="copy lead">Lanjutkan shift dari Ramen Pagi. Periksa kiriman, cari bahan di gudang, dan siapkan dapur sebelum jam makan siang.</p>
+    <form class="intro-form"><label for="name">Nama pimpinan shift</label><input id="name" name="name" maxlength="60" autocomplete="name" autocapitalize="words" placeholder="Contoh: Sari Putri" value="${escapeHtml(profile.name)}" required>
+    <p class="intro-note" id="name-note" aria-live="polite"></p>
+    <div class="avatar-row" role="group" aria-label="Gaya avatar"><span>Avatar</span>${['m','f'].map(av => `<button class="avatar" type="button" aria-label="${av==='m'?'Rambut pendek':'Rambut bob'}" data-avatar="${av}" aria-pressed="${av===profile.av}">${portrait(av)}</button>`).join('')}</div>
+    <button class="next" type="submit">Mulai shift gudang →</button></form><div class="actions"><small>± 6–8 menit</small></div>`;
+  const input = $('#name');
+  const start = $('.intro-form [type=submit]');
+  function check() {
+    const name = smartName(input.value);
+    start.disabled = (name.match(/\p{L}/gu) || []).length < 2;
+    const imported = morning && name && name === smartName(morning.name.slice(0,60));
+    $('#name-note').textContent = imported ? 'Profil shift pagi ditemukan di perangkat ini.' : name && name !== input.value ? `Nama di kartu shift: ${name}` : 'Kapitalisasi nama dirapikan otomatis.';
+  }
+  input.addEventListener('input', check);
+  input.addEventListener('blur', () => { input.value = smartName(input.value); check(); });
+  $$('[data-avatar]').forEach(button => button.onclick = () => {
+    profile.av = button.dataset.avatar;
+    $$('[data-avatar]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    drawScene('dining', null, profile.av);
+  });
+  $('.intro-form').onsubmit = event => {
+    event.preventDefault();
+    check();
+    if (start.disabled) return;
+    profile.name = smartName(input.value);
+    const carry = morning && profile.name === smartName(morning.name.slice(0,60));
+    const savedCall = carry && typeof morning.call === 'string' ? smartName(morning.call.slice(0,35)) : '';
+    profile.call = savedCall || callName(profile.name);
+    run = {index:0, delay:0, morale:75, marks:Array(activities.length).fill(null), log:[], bonus:carry ? Math.round(clamp((morning.sop+morning.morale)/2,0,100)*.05) : 0};
+    enableAudio();
+    sfx('good');
+    prologue();
+  };
+  check();
+  if (!first) focusHeading();
+}
+function prologue() {
+  sceneState('prologue','dining',`Terima kasih, ${profile.call}. Kami siap melayani tamu berikutnya.`);
+  setCoach('Pak Haris',`Ambil clipboard ini, ${profile.call}. Kiriman stok datang sebelum promo Ramen Spesial dimulai.`);
+  panel.innerHTML = `<p class="eyebrow">Prolog · 10.05 WIB</p><h2 tabindex="-1">Dari ruang makan ke gudang</h2><p class="copy">Ramen pagi sudah tersaji, dan promo makan siang akan menaikkan jumlah pesanan. Pimpin tim untuk memeriksa kiriman, mencatat penyimpangan, dan memastikan stok siap.</p><div class="actions"><button class="next" type="button">Ke meja penerimaan →</button></div>`;
+  $('.next',panel).onclick = renderActivity;
+  focusHeading();
+}
+function quality() {
+  const done = run.marks.filter(value => value !== null);
+  return done.length ? Math.round(done.reduce((a,b)=>a+b,0) / done.length) : null;
+}
+function hud(minute) {
+  $('#hud').hidden = false;
+  const result = quality();
+  const mission = Math.min(run.index+1,activities.length);
+  const meter = (label, value, percent) => `<span class="meter">${label} ${value}<i aria-hidden="true"><b style="width:${percent}%"></b></i></span>`;
+  $('#hud').innerHTML = `<span class="clock" aria-label="Jam ${timeLabel(minute+run.delay)} WIB">${icon('clock')}${timeLabel(minute+run.delay)}</span>${meter('Tim',run.morale+'%',run.morale)}${meter('SOP',result===null?'—':result+'%',result||0)}${meter('Misi',`${mission}/${activities.length}`,mission/activities.length*100)}`;
+}
+function renderActivity() {
+  const activity = current();
+  step = {errors:0, found:new Set()};
+  solved = false;
+  selected = '';
+  sceneState('task', activity.angle, activity.coach);
+  hud(activity.minute);
+  panel.innerHTML = `<p class="eyebrow">Babak ${activity.chapter} · ${chapterNames[activity.chapter]}</p><h2 tabindex="-1">${activity.title}</h2><p class="copy instructions">${activity.prompt}</p>
+    <div class="progress" role="progressbar" aria-label="Aktivitas selesai" aria-valuenow="${run.index}" aria-valuemax="${activities.length}" aria-valuemin="0"><span style="width:${run.index/activities.length*100}%"></span></div>
+    <div class="context">${activity.context || ''}</div><div class="task" id="task"></div><p class="feedback" id="feedback" aria-live="polite" aria-atomic="true"></p>
+    <div class="actions"><button class="quiet" id="hint" type="button">Petunjuk</button><button class="next" id="next" type="button" disabled>${run.index === activities.length-1 ? 'Lihat hasil shift' : 'Lanjut'} →</button></div>`;
+  ({sort:renderSort, sequence:renderSequence, hunt:renderHunt, ledger:renderLedger, photo:renderPhoto})[activity.type](activity);
+  $('#next').onclick = () => {
+    if (!solved) return;
+    const previousChapter = activity.chapter;
+    run.index++;
+    if (run.index === activities.length) result();
+    else renderActivity();
+    if (run.index === activities.length || current().chapter !== previousChapter) {
+      const curtain = document.createElement('div');
+      curtain.className = 'curtain';
+      curtain.setAttribute('aria-hidden','true');
+      $('#app').append(curtain);
+      setTimeout(() => curtain.remove(),510);
+    }
+  };
+  $('#hint').onclick = () => showHint(activity);
+  armHint(activity);
+  focusHeading();
+}
+function showHint(activity) {
+  if (solved) return;
+  clearTimeout(hintTimer);
+  const hint = activity.type === 'hunt' ? huntHint(activity) : activity.hint;
+  setCoach('Pak Haris', hint, true);
+  const feedback = $('#feedback');
+  feedback.className = 'feedback';
+  feedback.textContent = `Petunjuk Pak Haris · ${hint}`;
+}
+function armHint(activity) {
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(() => showHint(activity), 8000);
+}
+function respond(good, message, {penalty = false, sound} = {}) {
+  const activity = current();
+  clearTimeout(hintTimer);
+  if (penalty) {
+    step.errors++;
+    run.delay += 5;
+    run.morale = clamp(run.morale-4,0,100);
+  }
+  const feedback = $('#feedback');
+  feedback.className = `feedback ${good ? 'good' : 'bad'}`;
+  feedback.textContent = `${good ? '✓' : '↺'} ${message}${penalty ? ' (+5 menit simulasi)' : ''}`;
+  setCoach(good ? cast[angles[activity.angle][2]][0] : 'Pak Haris', good ? 'Bagus. Lanjutkan langkah berikutnya.' : 'Coba lagi. Periksa petunjuk dan kondisi barang.', !good);
+  clearTimeout(reactionTimer);
+  stage.removeAttribute('data-reaction');
+  stage.getBoundingClientRect();
+  stage.dataset.reaction = good ? 'good' : 'bad';
+  $$('.actor-body[data-character]',stage).forEach(figure => {
+    $('.j-face',figure).innerHTML = ramenArt.face(figure.dataset.character,profile.av,good?'happy':'worry');
+  });
+  $('.effect',stage)?.remove();
+  const effect = document.createElement('span');
+  effect.className = 'effect';
+  effect.textContent = good ? '✦' : '↺';
+  stage.append(effect);
+  reactionTimer = setTimeout(() => {stage.removeAttribute('data-reaction'); effect.remove();}, 570);
+  sfx(sound || (good ? 'good' : 'bad'));
+  hud(activity.minute);
+}
+function finishActivity() {
+  if (solved) return;
+  const activity = current();
+  solved = true;
+  clearTimeout(hintTimer);
+  run.marks[run.index] = clamp(100 - step.errors * 20,0,100);
+  run.log.push({title:activity.title, errors:step.errors});
+  run.morale = clamp(run.morale+3,0,100);
+  $('#next').disabled = false;
+  $('#hint').disabled = true;
+  const progress = $('.progress');
+  progress.setAttribute('aria-valuenow', String(run.index+1));
+  progress.firstElementChild.style.width = `${(run.index+1)/activities.length*100}%`;
+  hud(activity.minute);
+}
+function renderSort(activity) {
+  const task = $('#task');
+  task.innerHTML = `<p class="task-label">Barang</p><div class="tile-grid">${activity.items.map(([id,label,symbol,detail]) => option(label,symbol,`data-token="${id}" aria-pressed="false"`,'tile',detail)).join('')}</div>
+    <p class="task-label">Tujuan</p><div class="tile-grid">${activity.zones.map(([id,label,symbol,detail]) => option(label,symbol,`data-zone="${id}"`,'tile zone',detail)).join('')}</div>`;
+  const tokens = $$('[data-token]',task);
+  const zones = $$('[data-zone]',task);
+  let drag, ignoreClickUntil = 0;
+  function select(id) {
+    selected = id;
+    tokens.forEach(button => {
+      const active = button.dataset.token === selected;
+      button.classList.toggle('selected',active);
+      button.setAttribute('aria-pressed',String(active));
+    });
+    zones.forEach(zone => zone.setAttribute('aria-disabled',String(!id || solved)));
+  }
+  function place(id, zone) {
+    if (solved || !id || !zone || step.found.has(id)) return;
+    const item = activity.items.find(row => row[0] === id);
+    if (item[4] !== zone.dataset.zone) {
+      select(id);
+      respond(false, `Cek kembali ${item[1]}. ${activity.hint}`, {penalty:true});
+      return;
+    }
+    const button = tokens.find(token => token.dataset.token === id);
+    step.found.add(id);
+    button.classList.add('done');
+    button.disabled = true;
+    $('small',button).textContent = `✓ ${activity.zones.find(row=>row[0]===item[4])[1]}`;
+    zone.classList.add('filled');
+    select('');
+    respond(true,item[5]);
+    if (step.found.size === activity.items.length) {
+      zones.forEach(target=>target.disabled=true);
+      finishActivity();
+      $('#next').focus({preventScroll:true});
+    } else if (document.activeElement === document.body || document.activeElement === zone) {
+      tokens.find(token => !token.disabled)?.focus({preventScroll:true});
+    }
+  }
+  const hit = event => document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-zone]');
+  function endDrag(event, cancelled) {
+    if (!drag || event.pointerId !== drag.pointer) return;
+    const {button, ghost} = drag;
+    drag = null;
+    if (button.hasPointerCapture(event.pointerId)) button.releasePointerCapture(event.pointerId);
+    if (!ghost) return;
+    ghost.remove();
+    zones.forEach(zone => zone.classList.remove('over'));
+    ignoreClickUntil = performance.now()+500;
+    if (!cancelled) place(button.dataset.token,hit(event));
+  }
+  tokens.forEach(button => {
+    button.onclick = event => {
+      if (event.detail && performance.now() < ignoreClickUntil) return;
+      select(selected === button.dataset.token ? '' : button.dataset.token);
+      sfx('tap');
+      armHint(activity);
+    };
+    button.onpointerdown = event => {
+      if (!event.isPrimary || event.button !== 0 || button.disabled) return;
+      drag = {pointer:event.pointerId,button,x:event.clientX,y:event.clientY,ghost:null};
+      button.setPointerCapture(event.pointerId);
+      armHint(activity);
+    };
+    button.onpointermove = event => {
+      if (!drag || drag.pointer !== event.pointerId) return;
+      if (!drag.ghost && Math.hypot(event.clientX-drag.x,event.clientY-drag.y) < 7) return;
+      if (!drag.ghost) {
+        const ghost = document.createElement('div');
+        ghost.className = 'drag-ghost';
+        ghost.setAttribute('aria-hidden','true');
+        ghost.append($('svg',button).cloneNode(true));
+        document.body.append(ghost);
+        drag.ghost = ghost;
+        select(button.dataset.token);
+        sfx('tap');
+      }
+      drag.ghost.style.left = `${event.clientX}px`;
+      drag.ghost.style.top = `${event.clientY}px`;
+      const over = hit(event);
+      zones.forEach(zone => zone.classList.toggle('over',zone===over));
+    };
+    button.onpointerup = event => endDrag(event,false);
+    button.onpointercancel = button.onlostpointercapture = event => endDrag(event,true);
+  });
+  zones.forEach(zone => zone.onclick = () => {
+    if (!selected) {
+      if (!solved) showHint(activity);
+      return;
+    }
+    place(selected,zone);
+  });
+  select('');
+}
+function renderSequence(activity) {
+  const task = $('#task');
+  task.innerHTML = `<ol class="sequence-tray" aria-label="Urutan langkah">${activity.order.map((_,index)=>`<li><b>Langkah ${index+1}</b><span>Belum diisi</span></li>`).join('')}</ol>
+    <div class="option-grid">${activity.cards.map(([id,label,symbol])=>option(label,symbol,`data-card="${id}"`)).join('')}</div>`;
+  const slots = $$('.sequence-tray li',task);
+  const buttons = $$('[data-card]',task);
+  let position = 0;
+  buttons.forEach(button => button.onclick = () => {
+    if (solved || button.disabled) return;
+    if (button.dataset.card !== activity.order[position]) {
+      respond(false,`Langkah ${position+1} belum tepat. ${activity.hint}`,{penalty:true});
+      return;
+    }
+    slots[position].classList.add('filled');
+    $('span',slots[position]).textContent = `✓ ${$('span',button).textContent}`;
+    position++;
+    button.disabled = true;
+    button.classList.add('done');
+    if (position === slots.length) {
+      respond(true,activity.success);
+      finishActivity();
+      $('#next').focus({preventScroll:true});
+    } else {
+      respond(true,`Langkah ${position} tercatat. Susun langkah berikutnya.`);
+      buttons.find(item=>!item.disabled)?.focus({preventScroll:true});
+    }
+  });
+}
+const huntObjects = {
+  ajitama:['Ajitama','<path d="M5 29h38l-5 10H10z" fill="#a34b39"/><ellipse cx="24" cy="28" rx="19" ry="8" fill="#d98460"/><ellipse cx="17" cy="24" rx="8" ry="11" transform="rotate(-23 17 24)" fill="#fff3d3"/><ellipse cx="30" cy="22" rx="8" ry="11" transform="rotate(24 30 22)" fill="#fff3d3"/><circle cx="17" cy="25" r="4" fill="#f6a63d"/><circle cx="30" cy="23" r="4" fill="#f6a63d"/>'],
+  nori:['Nori','<path d="M7 16l23-7 11 24-23 8z" fill="#314f43"/><path d="M9 12l25-4 6 24-25 6z" fill="#466956"/><path d="m16 17 15-3m-13 8 14-3m-13 8 14-3" stroke="#87a57f"/><path d="m17 32 15-3" stroke="#edca7d"/>'],
+  salmon:['Salmon','<path d="m5 23 28-10 10 14-17 12L7 32z" fill="#afc6d1"/><path d="m8 22 25-10 8 10-16 12L8 28z" fill="#f59c7b"/><path d="m14 20 10 10m-3-13 10 9m-2-12 8 8" stroke="#ffe3cd"/><path d="m8 28 17 6 16-12"/>'],
+  greens:['Sayuran','<path d="M21 35C7 35 4 22 7 14c8-3 14 2 17 9 0-11 8-16 17-14 4 9-3 23-13 27l-3 6-5-2z" fill="#75a46b"/><path d="M22 35 12 20m10 16L34 15m-9 13 8-2" stroke="#deebad"/>'],
+  takebox:['Kotak ramen','<path d="m6 18 5 20h26l5-20" fill="#fff1d2"/><path d="m6 18 6-7h24l6 7-6 6H12z" fill="#e6ab73"/><path d="M19 14h10m-9 15h8" stroke="#aa4937"/>'],
+  sticks:['Sumpit','<path d="m11 40-3-5 23-27 6 5z" fill="#f2dec0"/><path d="m15 39 23-28 3 3-23 28z" fill="#ca8856"/><path d="m20 36 21-20 3 3-22 22z" fill="#ebb57c"/>'],
+  saucecup:['Cup saus','<ellipse cx="24" cy="20" rx="15" ry="7" fill="#e5b469"/><path d="m10 21 4 15q10 5 20 0l4-15" fill="#f6cc82"/><ellipse cx="24" cy="21" rx="13" ry="5" fill="#795447"/><path d="M16 25v7m16-7v7" stroke="#fff0c7"/>'],
+  paperbag:['Kantong kertas','<path d="M18 17v-5a6 6 0 0 1 12 0v5" stroke="#764d39" stroke-width="3"/><path d="m12 15-3 23 29 2-2-25z" fill="#d9a571"/><path d="m31 17 3 20m-17-11h9m-9 4h9" stroke="#a16b51"/>'],
+  jar:['Stoples','<path d="M13 15h22l2 6v16a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V21z" fill="#d6aa83"/><rect x="12" y="9" width="24" height="7" rx="2" fill="#a05d4c"/><rect x="15" y="24" width="18" height="10" rx="2" fill="#fff0ce"/>'],
+  bottle:['Botol','<path d="M20 7h8v9l6 7v16H14V23l6-7z" fill="#a2b89e"/><path d="M19 8h10M15 28h18m-18 6h18"/>'],
+  carton:['Kardus','<path d="m6 14 18-5 18 5v22l-18 6-18-6z" fill="#ca9868"/><path d="m6 14 18 5 18-5m-18 5v23M16 12l17 5v6"/>'],
+  sack:['Karung','<path d="m16 8 6 2 8-2-3 8q12 7 13 18 0 6-7 7H15q-7-1-7-7 1-11 13-18z" fill="#d9c19a"/><path d="M20 16h8m-10 15h12"/>'],
+  tray:['Baki','<path d="M6 15h36l-4 18H10z" fill="#b2a998"/><path d="M10 20h28m-25 7h22"/>'],
+  tin:['Kaleng','<path d="M13 14h22v22q-11 7-22 0z" fill="#a3acac"/><ellipse cx="24" cy="14" rx="11" ry="5" fill="#d2d9d3"/><path d="M14 24h20m-20 6h20"/>'],
+  basket:['Keranjang','<path d="M13 19q10-17 22 0M6 19h36l-6 19H12z" fill="#b88155"/><path d="M15 23l3 11m6-11v11m9-11-3 11" stroke="#f2c993"/>'],
+  carrot:['Wortel','<path d="M33 16q5-7 8-5m-8 5q0-9-4-9" stroke="#639460"/><path d="M34 18q5 6-4 11L9 39l11-22q7-7 14 1Z" fill="#ed9a57"/>'],
+  mushroom:['Jamur','<path d="M20 24h8l2 13q-6 4-12 0z" fill="#e8d8bd"/><path d="M7 25q1-15 17-16 16 1 17 16-16 5-34 0z" fill="#b78f76"/>'],
+  lemon:['Lemon','<ellipse cx="24" cy="25" rx="16" ry="11" transform="rotate(-20 24 25)" fill="#edc85d"/><path d="M32 16l6-5"/>'],
+  cup:['Gelas','<path d="M12 13h24l-4 26H16z" fill="#e9dfcb"/><path d="M11 13h26m-21 8h16"/>'],
+  roll:['Gulungan','<path d="M13 12h20v25H13q-10-14 0-25Z" fill="#d7cfb6"/><ellipse cx="33" cy="24" rx="7" ry="12" fill="#f6e7cc"/><ellipse cx="33" cy="24" rx="2" ry="5" fill="#b08d70"/>'],
+  napkin:['Serbet','<path d="m7 26 23-16 11 15-21 13z" fill="#f0ded2"/><path d="m12 28 20-14m-16 18 21-14" stroke="#c39e96"/>']
+};
+const huntAlternates = {
+  rice:['Beras','sack','#f2dfbb'],noodle:['Mi','carton','#eee0a0'],tea:['Teh','tin','#acd0b0'],oil:['Minyak','bottle','#f0cc72'],flour:['Tepung','sack','#e4c3ad'],beans:['Kacang','jar','#b3c17d'],spice:['Bumbu','jar','#b78c82'],milk:['Susu','carton','#d8e4e8'],tofu:['Tahu','carton','#f1e5bf'],jug:['Teko','bottle','#a1bacb'],radish:['Lobak','carrot','#f7e3d8'],tape:['Lakban','roll','#a5795d'],pouch:['Pouch','sack','#d0c1cf'],label:['Label kemasan','napkin','#f5cf93']
+};
+function huntObject(id) {
+  if (huntObjects[id]) return huntObjects[id];
+  const [label, shape, shade] = huntAlternates[id];
+  return [label,huntObjects[shape][1].replace(/fill="#[0-9a-f]+"/i,`fill="${shade}"`)];
+}
+function huntHint(activity) {
+  const missing = activity.targets.find(id => !step.found.has(id));
+  const [zone] = activity.zones.find(([,items]) => items.includes(missing));
+  return `Cari ${huntObject(missing)[0].toLowerCase()} di ${zone.toLowerCase()}. Cocokkan bentuknya dengan daftar bergambar.`;
+}
+function renderHunt(activity) {
+  const task = $('#task');
+  const racks = activity.zones.map(([label, items]) => {
+    const order = [...items];
+    for (let index = order.length - 1; index > 0; index--) {
+      const other = Math.floor(Math.random() * (index + 1));
+      [order[index], order[other]] = [order[other], order[index]];
+    }
+    return [label, order];
+  });
+  task.innerHTML = `<ul class="hunt-list" aria-label="Daftar barang yang dicari">${activity.targets.map(id => {
+    const [label, artwork] = huntObject(id);
+    return `<li data-wanted="${id}"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#5c4033" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${artwork}</g></svg><span>${label} <span class="hunt-check" aria-label="ditemukan">✓</span></span></li>`;
+  }).join('')}</ul><div class="hunt-status"><span id="hunt-zone"></span><span id="hunt-count" aria-live="polite"></span></div>
+  ${racks.length > 1 ? `<div class="option-grid" role="group" aria-label="Pilih zona gudang">${racks.map(([label],index) => option(index ? 'Buka pintu chiller' : 'Lihat rak kering',index ? 'chill' : 'dry',`data-hunt-zone="${index}" aria-pressed="false"`)).join('')}</div>` : ''}
+  <div id="hunt-shelf"></div>`;
+  const shelf = $('#hunt-shelf');
+  const count = $('#hunt-count');
+  const buttons = $$('[data-hunt-zone]',task);
+  function updateCount() {
+    count.textContent = `${step.found.size} dari ${activity.targets.length} ditemukan`;
+  }
+  function draw(index) {
+    const [label, items] = racks[index];
+    const cold = label === 'Chiller';
+    $('#hunt-zone').textContent = label;
+    buttons.forEach((button, position) => {
+      button.setAttribute('aria-pressed', String(position === index));
+      button.classList.toggle('done', position === index);
+    });
+    const rows = [36,100,164];
+    shelf.innerHTML = `<svg class="hunt-board" viewBox="0 0 340 219" role="group" aria-label="${label}. Pilih benda yang ada dalam daftar.">
+      <defs><linearGradient id="hunt-wall" x2="0" y2="1"><stop stop-color="${cold?'#dfede9':'#e8c698'}"/><stop offset="1" stop-color="${cold?'#8daeb0':'#ac7854'}"/></linearGradient></defs>
+      <rect width="340" height="219" fill="url(#hunt-wall)"/>
+      <path d="M20 0h300l-10 19H30zM0 204l25-12h290l25 12v15H0z" fill="${cold?'#9db7b8':'#a26d4d'}"/>
+      <rect x="17" y="10" width="306" height="190" rx="7" fill="${cold?'#c7dfdd':'#c59b72'}" stroke="${cold?'#6f9094':'#805238'}" stroke-width="6"/>
+      ${Array.from({length:9},(_,column) => `<path d="M${32+column*34} 13v180" stroke="${cold?'#afcfce':'#d8ae83'}" stroke-width="2" opacity=".65"/>`).join('')}
+      ${rows.map((y,row) => `<path d="M22 ${y+31}h296l-10 7H30z" fill="#543a31" opacity=".19"/><path d="M20 ${y+39}h300v7H20z" fill="${cold?'#7b9c9e':'#855639'}"/><path d="M22 ${y+39}h296" stroke="${cold?'#ebf7f3':'#edc28a'}" stroke-width="2"/><rect x="${row%2?267:47}" y="${y+42}" width="24" height="5" rx="2" fill="${cold?'#e3f0ea':'#dfbe97'}"/>`).join('')}
+      <path d="M5 21h9v170H5zM326 21h9v170h-9z" fill="${cold?'#62838a':'#855939'}"/>${cold?'<path d="M27 15h286" stroke="#f6ffff" stroke-width="4" opacity=".8"/>':''}
+      ${items.map((id,position) => {
+        const [name, artwork] = huntObject(id);
+        const found = step.found.has(id);
+        const x = 49 + (position % 5) * 60;
+        const y = rows[Math.floor(position / 5)] + 10;
+        const tilt = (position % 3 - 1) * 8;
+        return `<g class="hunt-spot" data-hunt="${id}" data-found="${found}" transform="translate(${x} ${y})" role="button" tabindex="${found||solved?-1:0}" aria-disabled="${found||solved}" aria-label="${name}${found?' ditemukan':''}">
+          <rect x="-29" y="-28" width="58" height="56" fill="transparent"/>
+          <rect class="hunt-ring" x="-26" y="-24" width="52" height="49" rx="12" fill="none" stroke-width="3"/>
+          <ellipse cy="24" rx="21" ry="4" fill="#493326" opacity=".22" pointer-events="none"/>
+          <g transform="rotate(${tilt}) translate(-25 -25) scale(1.05)" pointer-events="none"><g class="hunt-object" stroke="#634639" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${artwork}</g></g>
+          <g transform="translate(19 -17)"><g class="hunt-tick"><circle r="9" fill="#37624b"/><path d="m-4 0 3 3 5-6" fill="none" stroke="#fff7e5" stroke-width="2"/></g></g></g>`;
+      }).join('')}
+    </svg>`;
+  }
+  buttons.forEach((button,index) => button.onclick = () => {
+    draw(index);
+    sfx('tap');
+    if (!solved) armHint(activity);
+  });
+  function find(spot) {
+    if (solved || !spot) return;
+    const id = spot.dataset.hunt;
+    if (step.found.has(id)) return;
+    if (!activity.targets.includes(id)) {
+      respond(false,`${huntObject(id)[0]} belum diminta. Coba cocokkan dengan daftar.`);
+      spot.dataset.miss = 'true';
+      setTimeout(() => { delete spot.dataset.miss; }, 330);
+      armHint(activity);
+      return;
+    }
+    step.found.add(id);
+    spot.dataset.found = 'true';
+    spot.tabIndex = -1;
+    spot.setAttribute('aria-disabled','true');
+    spot.setAttribute('aria-label',`${huntObject(id)[0]} ditemukan`);
+    $(`[data-wanted="${id}"]`,task).classList.add('found');
+    updateCount();
+    if (step.found.size === activity.targets.length) {
+      respond(true,activity.success);
+      finishActivity();
+      $$('.hunt-spot',shelf).forEach(item => {
+        item.tabIndex = -1;
+        item.setAttribute('aria-disabled','true');
+      });
+      $('#next').focus({preventScroll:true});
+    } else {
+      respond(true,`${huntObject(id)[0]} ditemukan. Cari barang yang belum dicentang.`);
+      armHint(activity);
+    }
+  }
+  shelf.onclick = event => find(event.target.closest('[data-hunt]'));
+  shelf.onkeydown = event => {
+    const spot = event.target.closest('[data-hunt]');
+    if (spot && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      if (!event.repeat) find(spot);
+    }
+  };
+  draw(0);
+  updateCount();
+}
+function renderLedger(activity) {
+  const task = $('#task');
+  task.innerHTML = `<div class="ledger" aria-live="polite">${activity.evidence.map(([, ,detail],index)=>`<div id="evidence-${index}"><strong>Bukti ${index+1}</strong><span>Belum dibuka</span></div>`).join('')}</div>
+    <div class="option-grid">${activity.evidence.map(([label,symbol],index)=>option(label,symbol,`data-evidence="${index}"`)).join('')}</div>
+    <div class="option-grid" role="group" aria-label="Tandai bukti penyimpangan">${['Rak','BTB','Bon dapur'].map((label,index)=>option(`Tandai ${label}`,'note',`data-audit="${index}" disabled`)).join('')}</div>`;
+  const marks = $$('[data-audit]',task);
+  let opened = 0;
+  $$('[data-evidence]',task).forEach(button => button.onclick = () => {
+    const index = Number(button.dataset.evidence);
+    const evidence = $(`#evidence-${index}`);
+    evidence.classList.add('filled');
+    $('span',evidence).textContent = activity.evidence[index][2];
+    button.disabled = true;
+    button.classList.add('done');
+    opened++;
+    if (opened === activity.evidence.length) {
+      marks.forEach(mark => { mark.disabled = false; });
+      marks[0].focus({preventScroll:true});
+    } else $('[data-evidence]:not(:disabled)',task)?.focus({preventScroll:true});
+    sfx('tap');
+    armHint(activity);
+  });
+  marks.forEach((mark,index) => mark.onclick = () => {
+    if (solved || opened !== activity.evidence.length) return;
+    if (index !== 2) {
+      respond(false,'Cari bukti pengeluaran yang belum masuk log.',{penalty:true});
+      return;
+    }
+    respond(true,activity.success);
+    finishActivity();
+    mark.classList.add('done');
+    marks.forEach(button => { button.disabled = true; });
+    $('#next').focus({preventScroll:true});
+  });
+}
+function renderPhoto(activity) {
+  const task = $('#task');
+  task.innerHTML = `<div class="snapshots">
+    <div id="before" class="snapshot">${icon('camera')}<span>Before · belum diambil</span></div>
+    <div id="after" class="snapshot">${icon('camera')}<span>After · belum diambil</span></div></div>
+    <div class="garnish-tray"><svg class="live-bowl" viewBox="-97 -58 194 115" role="img" aria-label="Kondisi penyajian sekarang">${bowl()}</svg><div>${option('Bersihkan pinggir','bowl','id="wipe" disabled')}${option('Tata topping','egg','id="garnish" disabled')}</div></div>
+    <div class="option-grid">${activity.photoSteps.map(([label,symbol],index)=>option(label,symbol,`data-photo="${index}" ${index ? 'disabled' : ''}`)).join('')}</div>`;
+  const buttons = $$('[data-photo]',task);
+  const wipe = $('#wipe'), garnish = $('#garnish');
+  let clean = false, arranged = false;
+  function snap(target, label, fixed) {
+    $(target).classList.add('captured');
+    $(target).innerHTML = `<svg viewBox="-97 -54 194 112" aria-hidden="true">${bowl(fixed)}</svg><span>${label} ✓</span>`;
+    $('.flash',stage)?.remove();
+    const flash = document.createElement('div');
+    flash.className = 'flash';
+    stage.append(flash);
+    setTimeout(()=>flash.remove(),400);
+  }
+  function done(button) {
+    button.disabled = true;
+    button.classList.add('done');
+  }
+  function updateBowl(message) {
+    $('.live-bowl',task).innerHTML = bowl(clean,arranged);
+    $('.camera .prop',stage).innerHTML = bowl(clean,arranged);
+    respond(true,message);
+    if (clean && arranged) {
+      buttons[1].disabled = false;
+      buttons[1].focus({preventScroll:true});
+    } else (clean ? garnish : wipe).focus({preventScroll:true});
+  }
+  buttons[0].onclick = () => {
+    snap('#before','Before',false);
+    done(buttons[0]);
+    respond(true,activity.photoSteps[0][2],{sound:'flash'});
+    wipe.disabled = garnish.disabled = false;
+    wipe.focus({preventScroll:true});
+  };
+  wipe.onclick = () => {
+    clean = true;
+    done(wipe);
+    updateBowl('Pinggir mangkuk sudah bersih.');
+  };
+  garnish.onclick = () => {
+    arranged = true;
+    done(garnish);
+    updateBowl('Topping sudah ditata sesuai standar.');
+  };
+  buttons[1].onclick = () => {
+    snap('#after','After',true);
+    done(buttons[1]);
+    respond(true,activity.photoSteps[1][2],{sound:'flash'});
+    buttons[2].disabled = false;
+    buttons[2].focus({preventScroll:true});
+  };
+  buttons[2].onclick = () => {
+    done(buttons[2]);
+    respond(true,activity.photoSteps[2][2]);
+    finishActivity();
+    $('#next').focus({preventScroll:true});
+  };
+}
+function celebrate() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i=0;i<18;i++) {
+    const petal = document.createElement('i');
+    petal.className='petal';
+    petal.style.cssText=`--x:${Math.random()*100}%;--speed:${2+Math.random()*1.5}s;--delay:${Math.random()*.8}s`;
+    stage.append(petal);
+    setTimeout(()=>petal.remove(),4500);
+  }
+}
+function result() {
+  const finishTime = 690 + run.delay;
+  const timeScore = clamp(100-run.delay*1.5,0,100);
+  const score = clamp(Math.round(quality()*.75 + run.morale*.15 + timeScore*.10 + run.bonus),0,100);
+  const badge = score>=85 ? 'Shift Gudang Andal' : score>=65 ? 'Siap Operasional' : 'Perlu Coba Lagi';
+  const ratings = categoryNames.map((name, group) => {
+    const values = run.marks.filter((_, index) => activities[index].group === group);
+    const mean = Math.round(values.reduce((a,b)=>a+b,0)/values.length);
+    return {name, stars:mean>=85 ? 3 : mean>=65 ? 2 : 1};
+  });
+  const retry = run.log.filter(entry=>entry.errors);
+  sceneState('result','finish',score>=65 ? `${profile.call}, terima kasih. Raka dan Sari siap menyambut pesanan siang.` : `${profile.call}, mari tinjau lagi langkah yang masih bisa dirapikan.`);
+  hud(690);
+  panel.innerHTML = `<div id="scoreBar" data-score="${score}"><p class="eyebrow">Epilog · Hasil shift</p><h2 tabindex="-1">${badge}</h2><div class="finish"><strong>${score}<small>/100</small></strong><div><b>${escapeHtml(profile.name)}</b><br>Tim ${run.morale}% · SOP ${quality()}%<br><small>${run.bonus ? `Bonus shift pagi +${run.bonus} poin` : 'Selesai pukul '+timeLabel(finishTime)+' WIB'}</small></div></div>
+    ${ratings.map(({name,stars},index)=>`<div class="rating"><span>${name}</span><span class="stars" style="animation-delay:${index*.14}s" role="img" aria-label="${stars} dari 3 bintang">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</span></div>`).join('')}
+    <p class="context">${run.delay ? `Melewati target 11.30 WIB hingga ${timeLabel(finishTime)} WIB. Waktu tambahan ${run.delay} menit memengaruhi skor.` : 'Gudang tertata dan tim siap pukul 11.30 WIB.'}</p>
+    <details class="review"><summary>Rekap pembelajaran</summary><p>${activities.length-retry.length} dari ${activities.length} aktivitas selesai tanpa kesalahan.</p>${retry.length ? `<ul>${retry.map(entry=>`<li>${entry.title} · ${entry.errors} percobaan perlu diperbaiki</li>`).join('')}</ul>` : ''}</details>
+    <div class="actions"><button class="quiet" type="button" id="replay">Main lagi</button></div></div>`;
+  $('#replay').onclick = () => intro();
+  focusHeading();
+  if (score>=65) { celebrate(); sfx('good'); }
+  window.parent.postMessage("scoreBarFound", "*");
+  window.top.postMessage("scoreBarFound", "*");
+}
+intro(true);
+</script>
+</body>
+</html>
