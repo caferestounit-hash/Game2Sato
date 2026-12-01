@@ -57,6 +57,8 @@ body{background:#2b201a}#app{width:min(100%,960px);border:0;border-radius:18px;b
   .screen[data-screen=task] .coach,.screen[data-screen=prologue] .coach{position:relative;inset:auto}
 }
 @media(max-width:350px){.hud .meter{font-size:.52rem}.hud{gap:3px}}
+.github-reference{position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0}
+.done-box{padding:8px 4px;text-align:center}
 .hunt-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
 .hunt-list li{display:grid;justify-items:center;align-content:center;gap:2px;min-height:56px;padding:3px;border:2px solid #eadcc6;border-radius:12px;background:#fff7de;text-align:center;font-size:.68rem;font-weight:850;line-height:1.15}
 .hunt-list svg{width:29px;height:29px}.hunt-list li.found{background:#eaf3e6;border-color:#789677;color:#34573b}.hunt-list .hunt-check{display:none}.hunt-list li.found .hunt-check{display:inline}
@@ -86,6 +88,7 @@ body{background:#2b201a}#app{width:min(100%,960px);border:0;border-radius:18px;b
   </div>
   <footer class="footer" id="copyright"></footer>
 </main>
+<iframe id="github-reference" class="github-reference" title="Referensi gamifikasi Game2Sato" src="https://caferestounit-hash.github.io/Game2Sato/" loading="lazy" referrerpolicy="no-referrer"></iframe>
 <script>
 'use strict';
 const LOGO = 'data:image/jpeg;base64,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';
@@ -526,13 +529,16 @@ function intro(first = false) {
     profile = {name, call:callName(name), av:morning.av === 'f' ? 'f' : 'm'};
   }
   $('#hud').hidden = true;
+  const done = SCORM.isDone();
+  const doneBlock = '<div class="done-box"><p class="copy lead">Gamifikasi ini sudah selesai. Lanjutkan ke misi berikutnya tanpa mengulang.</p><div class="actions"><button class="next" type="button" id="mission-next">Misi Selanjutnya →</button></div></div>';
   sceneState('intro','dining','Tamu pertama sudah menikmati ramen. Pak Haris menunggu kita di pintu gudang.');
   panel.innerHTML = `<img class="cover-logo" src="${LOGO}" alt="Washoku Sato"><h1 tabindex="-1">Gudang <span>Siaga</span></h1><p class="eyebrow">Misi 02 · 10.05 WIB</p>
     <p class="copy lead">Lanjutkan shift dari Ramen Pagi. Periksa kiriman, cari bahan di gudang, dan siapkan dapur sebelum jam makan siang.</p>
-    <form class="intro-form"><label for="name">Nama pimpinan shift</label><input id="name" name="name" maxlength="60" autocomplete="name" autocapitalize="words" placeholder="Contoh: Sari Putri" value="${escapeHtml(profile.name)}" required>
+    ${done ? doneBlock : ''}<form class="intro-form"${done ? ' hidden' : ''}><label for="name">Nama pimpinan shift</label><input id="name" name="name" maxlength="60" autocomplete="name" autocapitalize="words" placeholder="Contoh: Sari Putri" value="${escapeHtml(profile.name)}" required>
     <p class="intro-note" id="name-note" aria-live="polite"></p>
     <div class="avatar-row" role="group" aria-label="Gaya avatar"><span>Avatar</span>${['m','f'].map(av => `<button class="avatar" type="button" aria-label="${av==='m'?'Rambut pendek':'Rambut bob'}" data-avatar="${av}" aria-pressed="${av===profile.av}">${portrait(av)}</button>`).join('')}</div>
     <button class="next" type="submit">Mulai shift gudang →</button></form><div class="actions"><small>± 6–8 menit</small></div>`;
+  $('#mission-next')?.addEventListener('click', () => SCORM.signal());
   const input = $('#name');
   const start = $('.intro-form [type=submit]');
   function check() {
@@ -1076,8 +1082,9 @@ function result() {
     ${ratings.map(({name,stars},index)=>`<div class="rating"><span>${name}</span><span class="stars" style="animation-delay:${index*.14}s" role="img" aria-label="${stars} dari 3 bintang">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</span></div>`).join('')}
     <p class="context">${run.delay ? `Melewati target 11.30 WIB hingga ${timeLabel(finishTime)} WIB. Waktu tambahan ${run.delay} menit memengaruhi skor.` : 'Gudang tertata dan tim siap pukul 11.30 WIB.'}</p>
     <details class="review"><summary>Rekap pembelajaran</summary><p>${activities.length-retry.length} dari ${activities.length} aktivitas selesai tanpa kesalahan.</p>${retry.length ? `<ul>${retry.map(entry=>`<li>${entry.title} · ${entry.errors} percobaan perlu diperbaiki</li>`).join('')}</ul>` : ''}</details>
-    <div class="actions"><button class="quiet" type="button" id="replay">Main lagi</button></div></div>`;
+    <div class="actions"><button class="next" type="button" id="mission-next">Misi Selanjutnya →</button><button class="quiet" type="button" id="replay">Main lagi</button></div></div>`;
   $('#replay').onclick = () => intro();
+  $('#mission-next').onclick = () => SCORM.signal();
   focusHeading();
   if (score>=65) { celebrate(); sfx('good'); }
   SCORM.complete(score);
@@ -1101,7 +1108,8 @@ const SCORM = (() => {
     if (!api) return false;
     initialized = api.LMSInitialize('') === 'true';
     if (initialized) {
-      api.LMSSetValue('cmi.core.lesson_status', 'incomplete');
+      const status = typeof api.LMSGetValue === 'function' ? api.LMSGetValue('cmi.core.lesson_status') : '';
+      if (status !== 'passed' && status !== 'completed') api.LMSSetValue('cmi.core.lesson_status', 'incomplete');
       api.LMSCommit('');
     }
     return initialized;
@@ -1110,6 +1118,7 @@ const SCORM = (() => {
   function complete(score = 100) {
     if (sent || !init()) return;
     sent = true;
+    try { localStorage.setItem('ws_gudang_done_v1', '1'); } catch (e) {}
     const value = clamp(Math.round(Number(score) || 0), 0, 100);
     api.LMSSetValue('cmi.core.score.min', '0');
     api.LMSSetValue('cmi.core.score.max', '100');
@@ -1128,7 +1137,20 @@ const SCORM = (() => {
     }
   });
   window.addEventListener('load', init);
-  return { init, complete };
+  /* Sudah pernah selesai? (disimpan di perangkat atau status LMS) */
+  function isDone() {
+    try { if (localStorage.getItem('ws_gudang_done_v1') === '1') return true; } catch (e) {}
+    if (!init()) return false;
+    const status = typeof api.LMSGetValue === 'function' ? api.LMSGetValue('cmi.core.lesson_status') : '';
+    return status === 'passed' || status === 'completed';
+  }
+  /* Kirim ulang sinyal membuka misi berikutnya tanpa mengulang permainan */
+  function signal() {
+    try { window.parent.postMessage({jenis:'GAME_SELESAI', status:'passed', pemicu:'Gudang Shift Summary'}, '*'); } catch (e) {}
+    window.parent.postMessage("scoreBarFound", "*");
+    window.top.postMessage("scoreBarFound", "*");
+  }
+  return { init, complete, isDone, signal };
 })();
 intro(true);
 </script>
