@@ -523,14 +523,14 @@ function setCoach(character, text, hint = false) {
   coach.classList.toggle('hint', hint);
   coach.innerHTML = `<strong>${escapeHtml(character)}</strong>${escapeHtml(text)}`;
 }
-function intro(first = false) {
+function intro(first = false, again = false) {
   if (first && morning) {
     const name = smartName(morning.name.slice(0,60));
     profile = {name, call:callName(name), av:morning.av === 'f' ? 'f' : 'm'};
   }
   $('#hud').hidden = true;
-  const done = SCORM.isDone();
-  const doneBlock = '<div class="done-box"><p class="copy lead">Gamifikasi ini sudah selesai. Lanjutkan ke misi berikutnya tanpa mengulang.</p><div class="actions"><button class="next" type="button" id="mission-next">Misi Selanjutnya →</button></div></div>';
+  const done = !again && SCORM.isDone();
+  const doneBlock = '<div class="done-box"><p class="copy lead">Gamifikasi ini sudah selesai. Lanjutkan ke misi berikutnya tanpa mengulang.</p><div class="actions"><button class="next" type="button" id="mission-next">Misi Selanjutnya →</button><button class="quiet" type="button" id="play-again">Main ulang game</button></div></div>';
   sceneState('intro','dining','Tamu pertama sudah menikmati ramen. Pak Haris menunggu kita di pintu gudang.');
   panel.innerHTML = `<img class="cover-logo" src="${LOGO}" alt="Washoku Sato"><h1 tabindex="-1">Gudang <span>Siaga</span></h1><p class="eyebrow">Misi 02 · 10.05 WIB</p>
     <p class="copy lead">Lanjutkan shift dari Ramen Pagi. Periksa kiriman, cari bahan di gudang, dan siapkan dapur sebelum jam makan siang.</p>
@@ -539,6 +539,7 @@ function intro(first = false) {
     <div class="avatar-row" role="group" aria-label="Gaya avatar"><span>Avatar</span>${['m','f'].map(av => `<button class="avatar" type="button" aria-label="${av==='m'?'Rambut pendek':'Rambut bob'}" data-avatar="${av}" aria-pressed="${av===profile.av}">${portrait(av)}</button>`).join('')}</div>
     <button class="next" type="submit">Mulai shift gudang →</button></form><div class="actions"><small>± 6–8 menit</small></div>`;
   $('#mission-next')?.addEventListener('click', () => SCORM.signal());
+  $('#play-again')?.addEventListener('click', () => intro(false, true));
   const input = $('#name');
   const start = $('.intro-form [type=submit]');
   function check() {
@@ -1059,8 +1060,8 @@ function result() {
     ${ratings.map(({name,stars},index)=>`<div class="rating"><span>${name}</span><span class="stars" style="animation-delay:${index*.14}s" role="img" aria-label="${stars} dari 3 bintang">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</span></div>`).join('')}
     <p class="context">${run.delay ? `Melewati target 11.30 WIB hingga ${timeLabel(finishTime)} WIB. Waktu tambahan ${run.delay} menit memengaruhi skor.` : 'Gudang tertata dan tim siap pukul 11.30 WIB.'}</p>
     <details class="review"><summary>Rekap pembelajaran</summary><p>${activities.length-retry.length} dari ${activities.length} aktivitas selesai tanpa kesalahan.</p>${retry.length ? `<ul>${retry.map(entry=>`<li>${entry.title} · ${entry.errors} percobaan perlu diperbaiki</li>`).join('')}</ul>` : ''}</details>
-    <div class="actions"><button class="next" type="button" id="mission-next">Misi Selanjutnya →</button><button class="quiet" type="button" id="replay">Main lagi</button></div></div>`;
-  $('#replay').onclick = () => intro();
+    <div class="actions"><button class="next" type="button" id="mission-next">Misi Selanjutnya →</button><button class="quiet" type="button" id="play-again">Main ulang game</button></div></div>`;
+  $('#play-again').onclick = () => intro(false, true);
   $('#mission-next').onclick = () => SCORM.signal();
   focusHeading();
   if (score>=65) { celebrate(); sfx('good'); }
