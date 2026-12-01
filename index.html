@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#39251f">
-<title>Gudang Siaga · Washoku Sato</title>
+<!-- Referensi gamifikasi: https://caferestounit-hash.github.io/Game2Sato/ -->
+<!-- SCORM 1.2: status "passed" dikirim saat layar hasil tampil (tanpa syarat skor) -->
+
+<title>Gamifikasi Gudang Stok v2</title>
 <style>
 :root{color-scheme:light;--paper:#fffaf0;--ink:#39251f;--muted:#6e5142;--line:#e5d4bb;--red:#a93429;--green:#345f49;--gold:#f2ca77;font-family:'Trebuchet MS',system-ui,sans-serif;background:#301e18;color:var(--ink)}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 30% 0%,#71463a,transparent 60%),repeating-linear-gradient(125deg,#39251f 0 18px,#412b23 18px 19px)}
@@ -61,6 +64,11 @@ body{background:#2b201a}#app{width:min(100%,960px);border:0;border-radius:18px;b
 .hunt-spot{cursor:pointer;outline:none;touch-action:manipulation}.hunt-spot .hunt-ring{opacity:0;pointer-events:none}.hunt-spot:focus-visible .hunt-ring{opacity:1;stroke:#fff6ba}.hunt-spot[data-found=true]{cursor:default}.hunt-spot[data-found=true] .hunt-ring{opacity:1;stroke:#def8b8}.hunt-spot[data-found=true] .hunt-object{opacity:.63}.hunt-spot .hunt-tick{display:none;pointer-events:none}.hunt-spot[data-found=true] .hunt-tick{display:block;animation:star-in .35s both;transform-box:fill-box;transform-origin:center}.hunt-spot[data-miss=true] .hunt-ring{opacity:1;stroke:#ffc5ad}.hunt-spot[data-miss=true] .hunt-object{animation:shake .3s}
 .hunt-status{display:flex;justify-content:space-between;gap:6px;font-size:.75rem;font-weight:850;color:#5c4033}
 </style>
+<style>
+/* Penyesuaian visual dari Ramen Pagi: nameplate pembicara */
+.coach strong{display:inline-block;background:#9e2820;color:#fff;border-radius:12px;padding:2px 10px;margin-bottom:4px;font-size:.72rem;box-shadow:0 2px 0 #6e1c16}
+</style>
+
 </head>
 <body>
 <main id="app" aria-label="Gudang Siaga Washoku Sato">
@@ -346,7 +354,8 @@ const activities = [
    coach:'Aku sudah rangkum umur simpan, laju keluar, dan kondisi fisiknya.', hint:'Stok lambat yang layak masih bisa diprioritaskan. Kemasan abnormal perlu dipisahkan.',
    zones:[['normal','Pantau rutin sesuai FEFO','clock'],['slow','Prioritaskan pemakaian dan evaluasi pesanan','note'],['hold','Pisahkan dan eskalasi','hold']],
    items:[['a','Mi kering','box','Keluar 20/hari · sisa 40 hari','normal','Perputaran normal. Pantau dan tetap gunakan FEFO.'],['b','Nori','box','Keluar 1/minggu · sisa 12 hari · masih layak','slow','Prioritaskan pemakaian dan tinjau pesanan berikutnya.'],['c','Chashu dingin','hold','Sisa 3 hari · kemasan menggembung','hold','Pisahkan dan laporkan penyimpangannya.']]},
-  {chapter:3, minute:657, angle:'racks', type:'hunt', group:1, title:'Cari bahan baku di gudang',
+  {chapter:3, minute:654, angle:'desk', type:'stepper', group:1, title:'Hitung stok minimum', prompt:'Atur jumlah stok minimum agar bahan tidak habis sebelum pesanan berikutnya tiba.', context:'Stok minimum = pemakaian harian × (lead time + stok aman).', facts:'Pemakaian 12 box per hari · lead time 2 hari · stok aman 1 hari.', daily:12, lead:2, safety:1, unit:'box', coach:'Data pemakaian mi kering sudah kurangkum. Tentukan batas pemesanan ulang.', hint:'Kalikan pemakaian harian dengan jumlah hari lead time ditambah stok aman.', success:'Stok minimum disepakati. Pemesanan dipicu sebelum stok menipis.'},
+   {chapter:3, minute:657, angle:'racks', type:'hunt', group:1, title:'Cari bahan baku di gudang',
    prompt:'Ketuk benda yang cocok dengan daftar. Buka pintu chiller untuk mencari bahan dingin.',
    coach:'Dapur minta ajitama, nori, salmon, dan sayuran. Periksa rak dan chiller.',
    targets:['ajitama','nori','salmon','greens'], zones:[['Rak kering',['jar','rice','nori','bottle','carton','sack','noodle','tin','tea','basket','oil','flour','beans','spice','tray']],['Chiller',['milk','ajitama','beans','lemon','tofu','salmon','tray','jug','carrot','bottle','greens','mushroom','jar','radish','basket']]],
@@ -584,7 +593,7 @@ function renderActivity() {
     <div class="progress" role="progressbar" aria-label="Aktivitas selesai" aria-valuenow="${run.index}" aria-valuemax="${activities.length}" aria-valuemin="0"><span style="width:${run.index/activities.length*100}%"></span></div>
     <div class="context">${activity.context || ''}</div><div class="task" id="task"></div><p class="feedback" id="feedback" aria-live="polite" aria-atomic="true"></p>
     <div class="actions"><button class="quiet" id="hint" type="button">Petunjuk</button><button class="next" id="next" type="button" disabled>${run.index === activities.length-1 ? 'Lihat hasil shift' : 'Lanjut'} →</button></div>`;
-  ({sort:renderSort, sequence:renderSequence, hunt:renderHunt, ledger:renderLedger, photo:renderPhoto})[activity.type](activity);
+  ({sort:renderSort, sequence:renderSequence, stepper:renderStepper, hunt:renderHunt, ledger:renderLedger, photo:renderPhoto})[activity.type](activity);
   $('#next').onclick = () => {
     if (!solved) return;
     const previousChapter = activity.chapter;
@@ -919,6 +928,29 @@ function renderHunt(activity) {
   draw(0);
   updateCount();
 }
+function renderStepper(activity) {
+  const task = $('#task');
+  const answer = activity.daily * (activity.lead + activity.safety);
+  let value = 0;
+  task.innerHTML = `<div class="stock-board">${icon('calc')}<p>${activity.facts}</p></div>
+    <div class="stepper" role="group" aria-label="Atur stok minimum"><div><button type="button" id="dec" aria-label="Kurangi satu">−</button><output id="qty" aria-live="polite">0</output><button type="button" id="inc" aria-label="Tambah satu">+</button></div><span>${activity.unit}</span></div>
+    <div class="option-grid"><button type="button" class="choice" id="check">${icon('clock')}<span>Simpan stok minimum</span></button></div>`;
+  const qty = $('#qty');
+  const draw = () => { qty.textContent = String(value); };
+  $('#inc').onclick = () => { value = clamp(value + 1, 0, 99); draw(); sfx('tap'); armHint(activity); };
+  $('#dec').onclick = () => { value = clamp(value - 1, 0, 99); draw(); sfx('tap'); armHint(activity); };
+  $('#check').onclick = () => {
+    if (solved) return;
+    if (value === answer) {
+      respond(true, activity.success);
+      finishActivity();
+      ['#inc', '#dec', '#check'].forEach(id => { $(id).disabled = true; });
+      $('#next').focus({preventScroll:true});
+      return;
+    }
+    respond(false, value < answer ? 'Stok minimum masih kurang. Stok bisa habis sebelum pesanan tiba.' : 'Stok minimum terlalu besar. Modal dan ruang rak ikut tertahan.', {penalty:true});
+  };
+}
 function renderLedger(activity) {
   const task = $('#task');
   task.innerHTML = `<div class="ledger" aria-live="polite">${activity.evidence.map(([, ,detail],index)=>`<div id="evidence-${index}"><strong>Bukti ${index+1}</strong><span>Belum dibuka</span></div>`).join('')}</div>
@@ -1048,9 +1080,56 @@ function result() {
   $('#replay').onclick = () => intro();
   focusHeading();
   if (score>=65) { celebrate(); sfx('good'); }
+  SCORM.complete(score);
   window.parent.postMessage("scoreBarFound", "*");
   window.top.postMessage("scoreBarFound", "*");
 }
+/* ===== SCORM 1.2: penghubung ke LMS ===== */
+const SCORM = (() => {
+  let api = null, initialized = false, sent = false;
+  function findAPI(win) {
+    let tries = 0;
+    while (!win.API && win.parent && win.parent !== win) {
+      if (++tries > 7) return null;
+      win = win.parent;
+    }
+    return win.API || null;
+  }
+  function init() {
+    if (initialized) return true;
+    api = findAPI(window);
+    if (!api) return false;
+    initialized = api.LMSInitialize('') === 'true';
+    if (initialized) {
+      api.LMSSetValue('cmi.core.lesson_status', 'incomplete');
+      api.LMSCommit('');
+    }
+    return initialized;
+  }
+  /* Dipanggil saat layar hasil tampil. Skor hanya dicatat, tidak menentukan buka misi. */
+  function complete(score = 100) {
+    if (sent || !init()) return;
+    sent = true;
+    const value = clamp(Math.round(Number(score) || 0), 0, 100);
+    api.LMSSetValue('cmi.core.score.min', '0');
+    api.LMSSetValue('cmi.core.score.max', '100');
+    api.LMSSetValue('cmi.core.score.raw', String(value));
+    api.LMSSetValue('cmi.core.lesson_status', 'passed');
+    api.LMSCommit('');
+    api.LMSFinish('');
+    console.log('[SCORM] Status passed terkirim, skor dicatat:', value);
+    try { window.parent.postMessage({jenis:'GAME_SELESAI', status:'passed', pemicu:'Gudang Shift Summary'}, '*'); } catch (e) {}
+  }
+  /* Penerima sinyal dari halaman pembungkus (mis. GitHub Pages) */
+  window.addEventListener('message', event => {
+    const data = event.data;
+    if (data && (data.jenis === 'GAME_SELESAI' || data.jenis === 'KIRIM_NILAI')) {
+      complete(data.nilai !== undefined ? data.nilai : 100);
+    }
+  });
+  window.addEventListener('load', init);
+  return { init, complete };
+})();
 intro(true);
 </script>
 </body>
