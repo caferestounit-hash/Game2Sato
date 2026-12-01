@@ -357,8 +357,7 @@ const activities = [
    coach:'Aku sudah rangkum umur simpan, laju keluar, dan kondisi fisiknya.', hint:'Stok lambat yang layak masih bisa diprioritaskan. Kemasan abnormal perlu dipisahkan.',
    zones:[['normal','Pantau rutin sesuai FEFO','clock'],['slow','Prioritaskan pemakaian dan evaluasi pesanan','note'],['hold','Pisahkan dan eskalasi','hold']],
    items:[['a','Mi kering','box','Keluar 20/hari · sisa 40 hari','normal','Perputaran normal. Pantau dan tetap gunakan FEFO.'],['b','Nori','box','Keluar 1/minggu · sisa 12 hari · masih layak','slow','Prioritaskan pemakaian dan tinjau pesanan berikutnya.'],['c','Chashu dingin','hold','Sisa 3 hari · kemasan menggembung','hold','Pisahkan dan laporkan penyimpangannya.']]},
-  {chapter:3, minute:654, angle:'desk', type:'stepper', group:1, title:'Hitung stok minimum', prompt:'Atur jumlah stok minimum agar bahan tidak habis sebelum pesanan berikutnya tiba.', context:'Stok minimum = pemakaian harian × (lead time + stok aman).', facts:'Pemakaian 12 box per hari · lead time 2 hari · stok aman 1 hari.', daily:12, lead:2, safety:1, unit:'box', coach:'Data pemakaian mi kering sudah kurangkum. Tentukan batas pemesanan ulang.', hint:'Kalikan pemakaian harian dengan jumlah hari lead time ditambah stok aman.', success:'Stok minimum disepakati. Pemesanan dipicu sebelum stok menipis.'},
-   {chapter:3, minute:657, angle:'racks', type:'hunt', group:1, title:'Cari bahan baku di gudang',
+  {chapter:3, minute:657, angle:'racks', type:'hunt', group:1, title:'Cari bahan baku di gudang',
    prompt:'Ketuk benda yang cocok dengan daftar. Buka pintu chiller untuk mencari bahan dingin.',
    coach:'Dapur minta ajitama, nori, salmon, dan sayuran. Periksa rak dan chiller.',
    targets:['ajitama','nori','salmon','greens'], zones:[['Rak kering',['jar','rice','nori','bottle','carton','sack','noodle','tin','tea','basket','oil','flour','beans','spice','tray']],['Chiller',['milk','ajitama','beans','lemon','tofu','salmon','tray','jug','carrot','bottle','greens','mushroom','jar','radish','basket']]],
@@ -406,6 +405,7 @@ function callName(full) {
   const parts = full.split(' ');
   return parts.find(word => !prefixes.test(word) && !particles.has(word.toLowerCase()) && word.replace(/[^\p{L}]/gu,'').length >= 2) || parts[0];
 }
+
 function readMorning() {
   try {
     const data = JSON.parse(localStorage.getItem(storageKey));
@@ -599,7 +599,7 @@ function renderActivity() {
     <div class="progress" role="progressbar" aria-label="Aktivitas selesai" aria-valuenow="${run.index}" aria-valuemax="${activities.length}" aria-valuemin="0"><span style="width:${run.index/activities.length*100}%"></span></div>
     <div class="context">${activity.context || ''}</div><div class="task" id="task"></div><p class="feedback" id="feedback" aria-live="polite" aria-atomic="true"></p>
     <div class="actions"><button class="quiet" id="hint" type="button">Petunjuk</button><button class="next" id="next" type="button" disabled>${run.index === activities.length-1 ? 'Lihat hasil shift' : 'Lanjut'} →</button></div>`;
-  ({sort:renderSort, sequence:renderSequence, stepper:renderStepper, hunt:renderHunt, ledger:renderLedger, photo:renderPhoto})[activity.type](activity);
+  ({sort:renderSort, sequence:renderSequence, hunt:renderHunt, ledger:renderLedger, photo:renderPhoto})[activity.type](activity);
   $('#next').onclick = () => {
     if (!solved) return;
     const previousChapter = activity.chapter;
@@ -933,29 +933,6 @@ function renderHunt(activity) {
   };
   draw(0);
   updateCount();
-}
-function renderStepper(activity) {
-  const task = $('#task');
-  const answer = activity.daily * (activity.lead + activity.safety);
-  let value = 0;
-  task.innerHTML = `<div class="stock-board">${icon('calc')}<p>${activity.facts}</p></div>
-    <div class="stepper" role="group" aria-label="Atur stok minimum"><div><button type="button" id="dec" aria-label="Kurangi satu">−</button><output id="qty" aria-live="polite">0</output><button type="button" id="inc" aria-label="Tambah satu">+</button></div><span>${activity.unit}</span></div>
-    <div class="option-grid"><button type="button" class="choice" id="check">${icon('clock')}<span>Simpan stok minimum</span></button></div>`;
-  const qty = $('#qty');
-  const draw = () => { qty.textContent = String(value); };
-  $('#inc').onclick = () => { value = clamp(value + 1, 0, 99); draw(); sfx('tap'); armHint(activity); };
-  $('#dec').onclick = () => { value = clamp(value - 1, 0, 99); draw(); sfx('tap'); armHint(activity); };
-  $('#check').onclick = () => {
-    if (solved) return;
-    if (value === answer) {
-      respond(true, activity.success);
-      finishActivity();
-      ['#inc', '#dec', '#check'].forEach(id => { $(id).disabled = true; });
-      $('#next').focus({preventScroll:true});
-      return;
-    }
-    respond(false, value < answer ? 'Stok minimum masih kurang. Stok bisa habis sebelum pesanan tiba.' : 'Stok minimum terlalu besar. Modal dan ruang rak ikut tertahan.', {penalty:true});
-  };
 }
 function renderLedger(activity) {
   const task = $('#task');
